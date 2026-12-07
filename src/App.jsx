@@ -622,16 +622,17 @@ function Contact() {
         <div>
           {Array.from({ length: 6 }).map((_, n) => (
             <span key={n}>
-              vamos conversar <i>✦</i>
+              implementação <i>✦</i> edi <i>✦</i> ux/ui <i>✦</i>
             </span>
           ))}
         </div>
       </div>
       <div className="contact__card wrap" data-reveal>
+        <p className="eyebrow">Contato</p>
         <h2 id="contato-title">
-          Vamos <em>conversar?</em>
+          Isabelly <em>Swiecik</em>
         </h2>
-        <p>Implementação de projetos, integrações B2B e EDI, suporte técnico ou UX/UI: me chama para conversar.</p>
+        <p>Para oportunidades em implementação de projetos, integrações B2B e EDI, suporte técnico ou UX/UI, estes são os melhores canais.</p>
         <div className="contact__actions">
           <a className="btn btn--whats" href={WHATS}>
             <WhatsIcon /> {WHATS_LABEL}
