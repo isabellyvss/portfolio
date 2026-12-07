@@ -2,7 +2,7 @@
 
 Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativa de scroll: as seções ficam paradas na tela enquanto o conteúdo vai abrindo.
 
-**[Ver o site no ar](https://SEU-LINK.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com · [WhatsApp](https://wa.me/5511958912670)
+**[Ver o site no ar](https://isabellyswiecik.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com · [WhatsApp](https://wa.me/5511958912670)
 
 ![Abertura do portfólio](./docs/abertura.png)
 
@@ -68,7 +68,7 @@ python tools/build_cv.py public
 
 ## Prévia do link
 
-`public/og.png` é a imagem que aparece quando o link é compartilhado. Depois do deploy, troque `/og.png` no `index.html` pelo endereço completo (ex.: `https://SEU-LINK.vercel.app/og.png`), porque WhatsApp e LinkedIn só leem endereço completo.
+`public/og.png` é a imagem que aparece quando o link é compartilhado. O `index.html` aponta para o endereço completo da imagem, porque WhatsApp e LinkedIn só leem endereço completo. Se o domínio mudar, atualize `og:image` e `og:url`.
 
 ## Onde mexer
 
