@@ -707,3 +707,60 @@ body::after {
 .nav__links a:not(.nav__cta):hover::after { transform: scaleX(1); transform-origin: left; }
 
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } .photo { transform: none; } }
+
+/* =================== ajustes de celular (sobreposições) =================== */
+@media (max-width: 900px) {
+  /* abertura: sem esmaecer o texto ao rolar e sem selo girando por cima da foto */
+  .hero__body, .hero__grid .hero__body { transform: none !important; opacity: 1 !important; }
+  .hero__photo { transform: none; }
+  .photo__ring { display: none; }
+  .sticker--a { top: 8%; right: -10px; }
+  .sticker--b { top: auto; bottom: 10%; right: -10px; }
+  .scroll-hint { display: none; }
+
+  /* projetos: só o essencial para caber na tela */
+  .projects__sticky { gap: 12px; padding: 12px 0; }
+  .projects__side { gap: 10px; }
+  .projects__kind, .projects__steps, .projects__stack { display: none; }
+  .projects__info { gap: 6px; }
+  .projects__info h3 { font-size: 30px; }
+  .projects .links { font-size: 14px; gap: 16px; }
+  .device-frame__bar { padding: 10px 14px; }
+  .device-frame__screen { padding: 12px; }
+  .screen-edi { gap: 6px; }
+  .seg:not(.is-current) .seg__body { display: none; }
+  .seg__head { padding: 7px 10px; font-size: 13px; }
+  .screen-muv { gap: 8px; }
+  .screen-muv__field { padding: 10px 12px; }
+  .day { padding: 9px 10px; }
+  .day b { width: 26px; height: 26px; }
+  .screen-muv__save { min-height: 40px; }
+  .screen-sessao { gap: 10px; padding: 14px; }
+  .screen-sessao > p { font-size: 18px; }
+  .screen-sessao em { padding: 7px 11px; font-size: 13px; }
+  .poster-mini { width: 50px; height: 68px; }
+
+  /* processo: mais compacto */
+  .process__sticky { gap: 18px; }
+  .process__head h2 { font-size: 32px; }
+  .process__line { gap: 12px; padding-left: 34px; }
+  .process__line h3 { font-size: 19px; }
+  .process__line p { font-size: 13px; line-height: 1.45; }
+  .process__line li::before { left: -31px; width: 13px; height: 13px; }
+
+  /* botão do WhatsApp menor e sem cobrir o rodapé */
+  .fab { width: 50px; height: 50px; right: 14px; bottom: 14px; }
+  .fab svg { width: 24px; height: 24px; }
+  .footer { padding-bottom: 70px; }
+  .contact { padding-bottom: 20px; }
+}
+
+/* telas baixas (celulares pequenos) */
+@media (max-width: 900px) and (max-height: 760px) {
+  .projects__tabs { display: none; }
+  .projects__info > .muted { display: none; }
+  .screen-edi__raw { display: none; }
+  .manifesto__text { font-size: 19px; }
+  .ticket:nth-child(n + 4) { display: none; }
+  .process__line p { display: none; }
+}
