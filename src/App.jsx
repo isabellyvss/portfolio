@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useCountUp, usePageProgress, useReveal, useScrollProgress } from './hooks.js';
 
 const EMAIL = 'swiecik01@gmail.com';
+const WHATS = 'https://wa.me/5511958912670?text=' + encodeURIComponent('Oi, Isabelly! Vi seu portfólio e quero conversar.');
+const WHATS_LABEL = '(11) 95891-2670';
 
 /* ------------------------------------------------------------------ */
 /* Abertura                                                            */
 /* ------------------------------------------------------------------ */
-const WORDS = ['simples.', 'bonitos.', 'humanos.'];
+const WORDS = ['telas claras.', 'fluxos leves.', 'coisas lindas.'];
 
 function Hero() {
   const [i, setI] = useState(0);
@@ -23,52 +25,56 @@ function Hero() {
         </a>
         <div className="nav__links">
           <a href="#cases">Cases</a>
+          <a href="#lab">Lab</a>
           <a href="#sobre">Sobre</a>
-          <a href="#processo">Processo</a>
-          <a href="#contato">Contato</a>
+          <a href="#contato" className="nav__cta">Bora conversar</a>
         </div>
       </nav>
 
-      <div className="hero__body wrap">
-        <p className="pill hero__in" style={{ '--d': '0ms' }}>
-          <span className="pill__dot" /> UX/UI Designer · aberta a oportunidades
-        </p>
-        <h1 className="hero__title">
-          <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Desenho sistemas</span>
-          <span className="hero__line hero__in" style={{ '--d': '200ms' }}>complexos que</span>
-          <span className="hero__line hero__in" style={{ '--d': '300ms' }}>
-            parecem{' '}
-            <span className="hero__word" key={i}>
-              {WORDS[i]}
+      <div className="hero__grid wrap">
+        <div className="hero__body">
+          <p className="pill hero__in" style={{ '--d': '0ms' }}>
+            <span className="pill__dot" /> UX/UI Designer &amp; Front-end · São Paulo
+          </p>
+          <h1 className="hero__title">
+            <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Transformo sistemas</span>
+            <span className="hero__line hero__in" style={{ '--d': '200ms' }}>que assustam em</span>
+            <span className="hero__line hero__in" style={{ '--d': '300ms' }}>
+              <span className="hero__word" key={i}>
+                {WORDS[i]}
+              </span>
             </span>
-          </span>
-        </h1>
-        <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
-          Sou Isabelly. Venho de 3 anos em integrações B2B e EDI no setor automotivo, e uso esse olhar técnico para
-          criar interfaces que pensam primeiro em quem vai usar.
-        </p>
-        <div className="hero__cta hero__in" style={{ '--d': '600ms' }}>
-          <a className="btn btn--primary" href="#cases">
-            Ver cases
-          </a>
-          <a className="btn btn--ghost" href="#contato">
-            Falar comigo
-          </a>
+          </h1>
+          <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
+            Oi, eu sou a Isabelly. Passei 3 anos do lado de dentro de integrações B2B e EDI no setor automotivo. Agora uso
+            tudo o que aprendi para desenhar interfaces que qualquer pessoa entende de primeira.
+          </p>
+          <div className="hero__cta hero__in" style={{ '--d': '600ms' }}>
+            <a className="btn btn--primary" href="#cases">
+              Ver meu trabalho
+            </a>
+            <a className="btn btn--ghost" href={WHATS}>
+              <WhatsIcon /> Chamar no WhatsApp
+            </a>
+          </div>
         </div>
-      </div>
 
-      <div className="hero__shapes" aria-hidden="true">
-        <div className="shape shape--card">
-          <i />
-          <b />
-          <span>
-            <em />
-            <em />
-          </span>
-          <strong />
+        <div className="hero__photo hero__in" style={{ '--d': '300ms' }}>
+          <div className="photo">
+            <img src="/isabelly.jpg" alt="Foto de Isabelly Swiecik" width="420" height="540" />
+          </div>
+          <svg className="photo__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+            </defs>
+            <text>
+              <textPath href="#circulo">disponível para novos projetos ✦ disponível para novos projetos ✦</textPath>
+            </text>
+          </svg>
+          <span className="sticker sticker--a">+3 anos em B2B</span>
+          <span className="sticker sticker--b">PT · EN · ES</span>
+          <span className="sticker sticker--c">♥ UX</span>
         </div>
-        <div className="shape shape--ring" />
-        <div className="shape shape--dot" />
       </div>
 
       <a className="scroll-hint" href="#manifesto" aria-label="Rolar para baixo">
@@ -78,11 +84,46 @@ function Hero() {
   );
 }
 
+function WhatsIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z" />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Faixa infinita                                                       */
+/* ------------------------------------------------------------------ */
+const SKILLS = ['Figma', 'UX Research', 'Design Systems', 'Prototipação', 'React', 'Acessibilidade', 'Java', 'APIs REST', 'EDI', 'SQL'];
+
+function Marquee() {
+  const row = [...SKILLS, ...SKILLS];
+  return (
+    <div className="marquee" aria-label="Habilidades: Figma, UX Research, Design Systems, Prototipação, React, Acessibilidade, Java, APIs REST, EDI, SQL">
+      <div className="marquee__row" aria-hidden="true">
+        {row.map((t, n) => (
+          <span key={n}>
+            {t} <i>✦</i>
+          </span>
+        ))}
+      </div>
+      <div className="marquee__row marquee__row--rev" aria-hidden="true">
+        {row.map((t, n) => (
+          <span key={n}>
+            {t} <i>✦</i>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  'Passei anos do outro lado do sistema, ouvindo quem travava numa tela confusa. Hoje eu desenho para que ninguém precise ligar pro suporte.';
+  'Já atendi 30 chamados num dia só. Cada um era alguém travado numa tela confusa. Hoje eu desenho para que esse telefone pare de tocar.';
 
 function Manifesto() {
   const words = MANIFESTO.split(' ');
@@ -209,7 +250,10 @@ function Cases() {
     <section className="cases" id="cases" ref={ref} aria-labelledby="cases-title">
       <div className="sticky cases__sticky">
         <div className="cases__head wrap">
-          <h2 id="cases-title">Cases selecionados</h2>
+          <h2 id="cases-title">
+            Três problemas reais.<br />
+            <em>Três telas que resolvem.</em>
+          </h2>
           <p>Role para ver →</p>
         </div>
         <div className="cases__track" ref={track}>
@@ -264,7 +308,7 @@ function EdiStory() {
       <div className="sticky story__sticky wrap">
         <div className="story__text">
           <p className="eyebrow">Por dentro do EDI Inspector</p>
-          <h2 id="story-title">De um bloco ilegível a uma mensagem que qualquer um entende.</h2>
+          <h2 id="story-title">Do código que ninguém lê à tela que todo mundo entende.</h2>
           <p className="muted">
             Role e veja a ferramenta abrir a mensagem, um segmento por vez. Esse é o tipo de complexidade que eu gosto
             de transformar em tela clara.
@@ -303,6 +347,84 @@ function EdiStory() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Lab: outros projetos                                                 */
+/* ------------------------------------------------------------------ */
+const LAB = [
+  {
+    title: 'Living World',
+    text: 'Mod de Minecraft em que os aldeões têm memória e personalidade. O Java cuida do mundo e uma IA escreve as falas.',
+    tags: ['Java', 'Fabric', 'IA'],
+    color: '#8FD3C1',
+    icon: '⛏',
+  },
+  {
+    title: 'Fala para Libras',
+    text: 'MVP que escuta português falado e mostra os sinais em Libras, em sequência. Acessibilidade de ponta a ponta.',
+    tags: ['Python', 'Whisper', 'spaCy'],
+    color: '#FF9EC4',
+    icon: '✋',
+  },
+  {
+    title: 'invoice2edi',
+    text: 'Experimento que converte faturas em mensagens EDI, o mundo onde eu comecei.',
+    tags: ['Integração', 'EDI'],
+    color: '#F3C98B',
+    icon: '⇄',
+    href: 'https://github.com/isabellyvss/invoice2edi',
+  },
+];
+
+function Lab() {
+  const tilt = (e) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--rx', `${-y * 8}deg`);
+    el.style.setProperty('--ry', `${x * 10}deg`);
+    el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+    el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+  };
+  const reset = (e) => {
+    e.currentTarget.style.setProperty('--rx', '0deg');
+    e.currentTarget.style.setProperty('--ry', '0deg');
+  };
+  return (
+    <section className="lab wrap" id="lab" aria-labelledby="lab-title">
+      <div className="lab__head" data-reveal>
+        <p className="eyebrow">Lab</p>
+        <h2 id="lab-title">Coisas que eu construo por pura curiosidade.</h2>
+      </div>
+      <div className="lab__grid">
+        {LAB.map((p) => (
+          <a
+            key={p.title}
+            className="lab-card"
+            href={p.href || 'https://github.com/isabellyvss'}
+            onMouseMove={tilt}
+            onMouseLeave={reset}
+            style={{ '--c': p.color }}
+            data-reveal
+          >
+            <span className="lab-card__icon" aria-hidden="true">
+              {p.icon}
+            </span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul className="chips">
+              {p.tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <span className="lab-card__go">Ver no GitHub →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Sobre                                                               */
 /* ------------------------------------------------------------------ */
 function Stat({ value, suffix = '', label, prefix = '' }) {
@@ -324,7 +446,7 @@ function About() {
     <section className="about wrap" id="sobre" aria-labelledby="sobre-title">
       <div className="about__text">
         <h2 id="sobre-title" data-reveal>
-          Sobre mim
+          Do suporte ao design, <em>sempre do lado de quem usa.</em>
         </h2>
         <p data-reveal>
           Comecei no suporte técnico B2B, atendendo de 20 a 30 chamados por dia, e hoje sou analista de implementação
@@ -363,7 +485,7 @@ function Process() {
     <section className="process" id="processo" ref={ref} aria-labelledby="processo-title">
       <div className="sticky process__sticky wrap">
         <div className="process__head">
-          <h2 id="processo-title">Como eu trabalho</h2>
+          <h2 id="processo-title">Meu jeito de fazer</h2>
           <ul className="tools">
             {['Figma', 'Pesquisa com usuários', 'Prototipação', 'React', 'Java', 'APIs REST'].map((t) => (
               <li key={t}>{t}</li>
@@ -404,10 +526,13 @@ function Contact() {
     <section className="contact wrap" id="contato" aria-labelledby="contato-title">
       <div className="contact__card" data-reveal>
         <h2 id="contato-title">
-          Vamos criar algo que as pessoas <em>gostem</em> de usar?
+          Bora tirar uma ideia do papel <em>e fazer todo mundo querer usar?</em>
         </h2>
-        <p>Aberta a oportunidades em UX/UI e Product Design.</p>
+        <p>Aberta a oportunidades em UX/UI, Product Design e front-end. Respondo rapidinho.</p>
         <div className="contact__actions">
+          <a className="btn btn--whats" href={WHATS}>
+            <WhatsIcon /> {WHATS_LABEL}
+          </a>
           <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
@@ -428,6 +553,34 @@ function Contact() {
 }
 
 /* ------------------------------------------------------------------ */
+function CursorGlow() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return undefined;
+    const move = (e) => {
+      if (ref.current) ref.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+  return <div className="glow" ref={ref} aria-hidden="true" />;
+}
+
+function FloatingWhats() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return (
+    <a className={`fab ${show ? 'is-on' : ''}`} href={WHATS} aria-label="Conversar no WhatsApp" tabIndex={show ? 0 : -1}>
+      <WhatsIcon />
+    </a>
+  );
+}
+
 export default function App() {
   const bar = usePageProgress();
   useReveal();
@@ -437,15 +590,19 @@ export default function App() {
       <a className="skip" href="#cases">
         Pular para os cases
       </a>
+      <CursorGlow />
       <Hero />
       <main>
+        <Marquee />
         <Manifesto />
         <Cases />
         <EdiStory />
+        <Lab />
         <About />
         <Process />
         <Contact />
       </main>
+      <FloatingWhats />
     </>
   );
 }

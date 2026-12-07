@@ -2,7 +2,7 @@
 
 Site de portfólio com narrativa de scroll: as seções ficam paradas na tela enquanto o conteúdo vai abrindo.
 
-**[Ver o site no ar](https://SEU-LINK.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com
+**[Ver o site no ar](https://SEU-LINK.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com · [WhatsApp](https://wa.me/5511958912670)
 
 ![Abertura do portfólio](./docs/abertura.png)
 
@@ -10,13 +10,15 @@ Site de portfólio com narrativa de scroll: as seções ficam paradas na tela en
 
 | Seção | Efeito |
 |---|---|
-| Abertura | O título entra linha por linha, a palavra final troca sozinha e as formas sobem em velocidades diferentes (parallax). |
+| Abertura | O título entra linha por linha, a palavra final troca sozinha e a foto sobe girando com selos flutuando (parallax). |
+| Faixa | Duas fileiras de habilidades passando sem parar, em sentidos opostos. |
 | Manifesto | A frase fica parada e acende palavra por palavra. |
 | Cases | A rolagem vertical vira horizontal: os três cases deslizam de lado. |
 | EDI por dentro | A mensagem EDI abre um segmento por vez, com a explicação de cada um. |
 | Sobre | Os números contam até o valor quando aparecem. |
 | Processo | A linha do tempo se desenha e cada passo acende. |
-| Contato | O card cresce na tela, com botão para copiar o e-mail. |
+| Lab | Cards de projetos pessoais que inclinam e acendem seguindo o mouse. |
+| Contato | O card cresce na tela, com WhatsApp, e-mail e botão de copiar. Um botão do WhatsApp flutua depois da abertura. |
 
 | Cases | EDI por dentro |
 |---|---|
@@ -53,6 +55,7 @@ npm run dev
 
 ## Onde mexer
 
-- **Textos e cases:** `src/App.jsx` (lista `CASES`, frase `MANIFESTO`, passos `STEPS`).
+- **Textos e cases:** `src/App.jsx` (lista `CASES`, projetos do `LAB`, frase `MANIFESTO`, passos `STEPS`).
+- **Foto:** troque `public/isabelly.jpg`.
 - **Cores e fontes:** começo do `src/styles.css` (variáveis em `:root`).
 - **Velocidade dos efeitos:** a altura de cada seção no CSS (`.manifesto`, `.cases`, `.story`, `.process`). Quanto mais alta, mais devagar.
