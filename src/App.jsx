@@ -138,279 +138,199 @@ function Manifesto() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Cases: rolagem vertical vira horizontal                              */
+/* Projetos: cada case abre passo a passo conforme você rola            */
 /* ------------------------------------------------------------------ */
-const CASES = [
+const PROJECTS = [
   {
     id: 'edi',
-    tag: 'Case 01 · Ferramenta B2B',
+    kind: 'Ferramenta B2B',
     title: 'EDI Inspector',
-    text:
-      'Mensagens EDI são blocos de texto que só especialistas conseguem ler. A ferramenta separa cada segmento, explica o que ele significa, valida e converte para JSON.',
-    chips: ['Pesquisa com usuários', 'UI de dados complexos', 'React'],
+    text: 'Mensagens EDI chegam como um bloco de texto que só especialistas leem. A ferramenta separa, explica, valida e converte para JSON.',
+    stack: 'React · EDIFACT · X12 · RND',
     live: 'https://edinspector.vercel.app',
     code: 'https://github.com/isabellyvss/edi-inspector',
     color: '#B9A7FF',
+    steps: ['Cabeçalho identificado', 'Documento lido', 'Data traduzida', 'Mensagem validada'],
   },
   {
     id: 'muv',
-    tag: 'Case 02 · App de consumo',
+    kind: 'App de viagem',
     title: 'Muv',
-    text:
-      'Planejar viagem é abrir dezenas de abas. O Muv gera um roteiro com IA, mostra fotos dos lugares, leva direto às buscas de passagem e hotel e salva a viagem para depois.',
-    chips: ['Jornada do usuário', 'Design com IA', 'Spring Boot'],
+    text: 'Planejar viagem é abrir dezenas de abas. O Muv monta o roteiro com IA, mostra os lugares e leva direto para passagem e hotel.',
+    stack: 'Java · Spring Boot · IA',
     code: 'https://github.com/isabellyvss/muv',
     color: '#8FD3C1',
+    steps: ['Destino e dias', 'Roteiro gerado dia a dia', 'Viagem salva'],
   },
   {
     id: 'sessao',
-    tag: 'Case 03 · Conceito de redesign',
+    kind: 'Conceito de redesign',
     title: 'sessão.',
-    text:
-      'No streaming, a gente passa mais tempo escolhendo do que assistindo. Você diz como quer se sentir e quanto tempo tem, e recebe uma sugestão só, com o motivo.',
-    chips: ['Redução de escolhas', 'Microinterações', 'React'],
+    text: 'No streaming, a gente gasta mais tempo escolhendo do que assistindo. Aqui você diz como quer se sentir e quanto tempo tem.',
+    stack: 'React · Vite · UX/UI',
     live: 'https://sessao-alpha.vercel.app',
     code: 'https://github.com/isabellyvss/sessao',
     color: '#FFB86B',
+    steps: ['Como quer se sentir', 'Quanto tempo tem', 'Uma sugestão, com o motivo'],
   },
 ];
+const TOTAL_STEPS = PROJECTS.reduce((n, p) => n + p.steps.length, 0);
 
-function CaseVisual({ id }) {
-  if (id === 'edi')
-    return (
-      <div className="mock mock--edi" aria-hidden="true">
-        <code>UNH+1+DESADV:D:96A:UN&apos;BGM+351+000123+9&apos;</code>
-        <div>
-          <b style={{ background: '#B9A7FF' }}>UNH</b> Cabeçalho · aviso de embarque
-        </div>
-        <div>
-          <b style={{ background: '#8FD3C1' }}>BGM</b> Documento nº 000123
-        </div>
-        <div>
-          <b style={{ background: '#F3C98B' }}>DTM</b> Data · 07/12/2026
-        </div>
-        <p>✓ Mensagem válida</p>
+const SEGS = [
+  { tag: 'UNH', raw: "UNH+1+DESADV:D:96A:UN'", name: 'Cabeçalho', desc: 'Tipo DESADV: o aviso de embarque que o fornecedor manda antes do caminhão sair.', color: '#B9A7FF' },
+  { tag: 'BGM', raw: "BGM+351+000123+9'", name: 'Documento', desc: 'Número 000123, enviado como original.', color: '#8FD3C1' },
+  { tag: 'DTM', raw: "DTM+137:20261207:102'", name: 'Data', desc: 'Emitido em 07/12/2026.', color: '#F3C98B' },
+  { tag: 'UNT', raw: "UNT+4+1'", name: 'Fim', desc: '4 segmentos, batendo com o que veio.', color: '#FF9EC4' },
+];
+
+function EdiScreen({ k }) {
+  return (
+    <div className="screen-edi">
+      <div className="screen-edi__raw">
+        {SEGS.map((s, n) => (
+          <span key={s.tag} className={n === k ? 'is-on' : n < k ? 'is-past' : ''} style={{ '--c': s.color }}>
+            {s.raw}
+          </span>
+        ))}
       </div>
-    );
-  if (id === 'muv')
-    return (
-      <div className="mock mock--muv" aria-hidden="true">
-        <strong>Lisboa · 3 dias</strong>
-        {['Alfama e miradouros', 'Belém e pastéis', 'Sintra'].map((d, n) => (
-          <div key={d} className={n === 0 ? 'is-on' : ''}>
-            <b>{n + 1}</b> Dia {n + 1} · {d}
+      {SEGS.map((s, n) => (
+        <div key={s.tag} className={`seg ${n <= k ? 'is-open' : ''} ${n === k ? 'is-current' : ''}`} style={{ '--c': s.color }}>
+          <div className="seg__head">
+            <b>{s.tag}</b> {s.name}
+          </div>
+          <div className="seg__body">
+            <p>{s.desc}</p>
+          </div>
+        </div>
+      ))}
+      <p className={`screen-ok ${k === 3 ? 'is-on' : ''}`}>✓ Mensagem válida · JSON gerado</p>
+    </div>
+  );
+}
+
+const DAYS = [
+  ['Alfama e miradouros', 'Castelo de São Jorge de manhã, becos de Alfama à tarde.'],
+  ['Belém', 'Torre, Mosteiro dos Jerónimos e os pastéis.'],
+  ['Sintra', 'Trem cedo, Palácio da Pena e volta no fim da tarde.'],
+];
+
+function MuvScreen({ k }) {
+  return (
+    <div className="screen-muv">
+      <div className="screen-muv__field">
+        <span>Para onde?</span>
+        <strong>Lisboa</strong>
+        <span className="screen-muv__days">3 dias</span>
+      </div>
+      <div className={`screen-muv__list ${k >= 1 ? 'is-on' : ''}`}>
+        {DAYS.map(([t, d], n) => (
+          <div key={t} className="day" style={{ '--d': `${n * 120}ms` }}>
+            <b>{n + 1}</b>
+            <div>
+              <strong>{t}</strong>
+              <small>{d}</small>
+            </div>
           </div>
         ))}
-        <span>Salvar viagem</span>
       </div>
-    );
+      <div className={`screen-muv__save ${k >= 2 ? 'is-saved' : ''}`}>{k >= 2 ? '✓ Viagem salva' : 'Salvar viagem'}</div>
+    </div>
+  );
+}
+
+function SessaoScreen({ k }) {
   return (
-    <div className="mock mock--sessao" aria-hidden="true">
-      <strong>
+    <div className="screen-sessao">
+      <strong className="screen-sessao__logo">
         sessão<i>.</i>
       </strong>
       <p>Como você quer se sentir hoje?</p>
-      <div className="mock__chips">
-        <em className="is-on">Rir</em>
-        <em>Tensão</em>
-        <em>Desligar</em>
+      <div className="screen-sessao__chips">
+        {['Rir', 'Chorar um pouco', 'Tensão', 'Desligar'].map((m, n) => (
+          <em key={m} className={k >= 0 && n === 0 ? 'is-on' : ''}>
+            {m}
+          </em>
+        ))}
       </div>
-      <div className="mock__pick">
-        <b>Pequenos Furtos</b>
-        <small>Porque você quer rir e tem 30 min.</small>
+      <div className={`screen-sessao__time ${k >= 1 ? 'is-on' : ''}`}>
+        <em className="is-on">30 min</em>
+        <em>1 hora</em>
+        <em>2h+</em>
+      </div>
+      <div className={`screen-sessao__pick ${k >= 2 ? 'is-on' : ''}`}>
+        <span className="poster-mini">Pequenos Furtos</span>
+        <div>
+          <b>Pequenos Furtos</b>
+          <small>Porque você quer rir e tem 30 min.</small>
+        </div>
       </div>
     </div>
   );
 }
 
-function Cases() {
-  const [ref] = useScrollProgress(200);
-  const track = useRef(null);
+const SCREENS = { edi: EdiScreen, muv: MuvScreen, sessao: SessaoScreen };
 
-  useEffect(() => {
-    const measure = () => {
-      const el = track.current;
-      if (!el || !ref.current) return;
-      const shift = Math.max(el.scrollWidth - window.innerWidth, 0);
-      ref.current.style.setProperty('--shift', `${shift}px`);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [ref]);
+function Projects() {
+  const [ref, p] = useScrollProgress(TOTAL_STEPS * 6);
+  const g = Math.min(TOTAL_STEPS - 1, Math.floor(p * TOTAL_STEPS));
+  let left = g;
+  let current = 0;
+  while (left >= PROJECTS[current].steps.length) {
+    left -= PROJECTS[current].steps.length;
+    current += 1;
+  }
+  const proj = PROJECTS[current];
 
   return (
-    <section className="cases" id="cases" ref={ref} aria-labelledby="cases-title">
-      <div className="sticky cases__sticky">
-        <div className="cases__head wrap">
-          <h2 id="cases-title">
-            Projetos em <em>destaque</em>
+    <section className="projects" id="cases" ref={ref} aria-labelledby="projects-title">
+      <div className="sticky projects__sticky wrap" style={{ '--c': proj.color }}>
+        <div className="projects__side">
+          <p className="eyebrow">Projetos em destaque</p>
+          <h2 id="projects-title" className="sr-only">
+            Projetos em destaque
           </h2>
-          <p>Role para ver →</p>
-        </div>
-        <div className="cases__track" ref={track}>
-          {CASES.map((c, n) => (
-            <article key={c.id} className="case-card" style={{ '--c': c.color }}>
-              <div className="case-card__text">
-                <p className="eyebrow">{c.tag}</p>
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <ul className="chips">
-                  {c.chips.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-                <div className="links">
-                  {c.live && <a href={c.live}>Ver no ar →</a>}
-                  <a href={c.code} className="muted">
-                    Código
-                  </a>
-                </div>
-              </div>
-              <CaseVisual id={c.id} />
-              <span className="case-card__num" aria-hidden="true">
-                0{n + 1}
-              </span>
-            </article>
-          ))}
-        </div>
-        <div className="cases__bar wrap" aria-hidden="true">
-          <span />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* EDI por dentro: cada segmento abre conforme você rola                */
-/* ------------------------------------------------------------------ */
-const SEGS = [
-  { tag: 'UNH', raw: "UNH+1+DESADV:D:96A:UN'", name: 'Cabeçalho', desc: 'Abre a mensagem e diz o tipo: DESADV, o aviso de embarque que o fornecedor manda antes do caminhão sair.', color: '#B9A7FF' },
-  { tag: 'BGM', raw: "BGM+351+000123+9'", name: 'Início do documento', desc: 'Identifica o documento: número 000123, enviado como original.', color: '#8FD3C1' },
-  { tag: 'DTM', raw: "DTM+137:20261207:102'", name: 'Data', desc: 'Data de emissão no formato AAAAMMDD: 07/12/2026.', color: '#F3C98B' },
-  { tag: 'UNT', raw: "UNT+4+1'", name: 'Fim da mensagem', desc: 'Fecha a mensagem e confere a contagem: 4 segmentos, batendo com o que veio.', color: '#FF9EC4' },
-];
-
-function EdiStory() {
-  const [ref, p] = useScrollProgress(SEGS.length * 10);
-  const active = Math.min(SEGS.length - 1, Math.floor(p * SEGS.length));
-  return (
-    <section className="story" ref={ref} aria-labelledby="story-title">
-      <div className="sticky story__sticky wrap">
-        <div className="story__text">
-          <p className="eyebrow">Por dentro do EDI Inspector</p>
-          <h2 id="story-title">Como o EDI Inspector deixa uma mensagem EDI legível.</h2>
-          <p className="muted">
-            Role para ver a ferramenta separar a mensagem em segmentos e explicar cada um. Um projeto que nasceu do meu
-            dia a dia com EDI e junta integração e interface.
-          </p>
-          <ol className="story__steps" aria-label="Progresso">
-            {SEGS.map((s, n) => (
-              <li key={s.tag} className={n <= active ? 'is-done' : ''} style={{ '--c': s.color }} />
+          <ol className="projects__tabs">
+            {PROJECTS.map((x, n) => (
+              <li key={x.id} className={n === current ? 'is-on' : n < current ? 'is-past' : ''} style={{ '--c': x.color }}>
+                <span>0{n + 1}</span> {x.title}
+              </li>
             ))}
           </ol>
-        </div>
-        <div className="story__panel" aria-live="polite">
-          <div className="story__raw">
-            {SEGS.map((s, n) => (
-              <span key={s.tag} className={n === active ? 'is-on' : n < active ? 'is-past' : ''} style={{ '--c': s.color }}>
-                {s.raw}
-              </span>
-            ))}
-          </div>
-          <div className="story__list">
-            {SEGS.map((s, n) => (
-              <div key={s.tag} className={`seg ${n <= active ? 'is-open' : ''} ${n === active ? 'is-current' : ''}`} style={{ '--c': s.color }}>
-                <div className="seg__head">
-                  <b>{s.tag}</b> {s.name}
-                </div>
-                <div className="seg__body">
-                  <p>{s.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={`story__ok ${active === SEGS.length - 1 ? 'is-on' : ''}`}>✓ Mensagem válida · convertida para JSON</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Lab: outros projetos                                                 */
-/* ------------------------------------------------------------------ */
-const LAB = [
-  {
-    title: 'Living World',
-    text: 'Mod de Minecraft em que os aldeões têm memória e personalidade. O Java cuida do mundo e uma IA escreve as falas.',
-    tags: ['Java', 'Fabric', 'IA'],
-    color: '#8FD3C1',
-    icon: '⛏',
-  },
-  {
-    title: 'Fala para Libras',
-    text: 'MVP que escuta português falado e mostra os sinais em Libras, em sequência. Acessibilidade de ponta a ponta.',
-    tags: ['Python', 'Whisper', 'spaCy'],
-    color: '#FF9EC4',
-    icon: '✋',
-  },
-  {
-    title: 'invoice2edi',
-    text: 'Experimento que converte faturas em mensagens EDI, o mundo onde eu comecei.',
-    tags: ['Integração', 'EDI'],
-    color: '#F3C98B',
-    icon: '⇄',
-    href: 'https://github.com/isabellyvss/invoice2edi',
-  },
-];
-
-function Lab() {
-  const tilt = (e) => {
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty('--rx', `${-y * 8}deg`);
-    el.style.setProperty('--ry', `${x * 10}deg`);
-    el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
-    el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
-  };
-  const reset = (e) => {
-    e.currentTarget.style.setProperty('--rx', '0deg');
-    e.currentTarget.style.setProperty('--ry', '0deg');
-  };
-  return (
-    <section className="lab wrap" id="lab" aria-labelledby="lab-title">
-      <div className="lab__head" data-reveal>
-        <p className="eyebrow">Estudos e experimentos</p>
-        <h2 id="lab-title">Projetos pessoais</h2>
-      </div>
-      <div className="lab__grid">
-        {LAB.map((p) => (
-          <a
-            key={p.title}
-            className="lab-card"
-            href={p.href || 'https://github.com/isabellyvss'}
-            onMouseMove={tilt}
-            onMouseLeave={reset}
-            style={{ '--c': p.color }}
-            data-reveal
-          >
-            <span className="lab-card__icon" aria-hidden="true">
-              {p.icon}
-            </span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            <ul className="chips">
-              {p.tags.map((t) => (
-                <li key={t}>{t}</li>
+          <div className="projects__info" key={proj.id}>
+            <p className="projects__kind">{proj.kind}</p>
+            <h3>{proj.title}</h3>
+            <p className="muted">{proj.text}</p>
+            <ol className="projects__steps">
+              {proj.steps.map((st, n) => (
+                <li key={st} className={n <= left ? 'is-on' : ''}>
+                  {st}
+                </li>
               ))}
-            </ul>
-            <span className="lab-card__go">Ver no GitHub →</span>
-          </a>
-        ))}
+            </ol>
+            <p className="projects__stack">{proj.stack}</p>
+            <div className="links">
+              {proj.live && <a href={proj.live}>Ver no ar →</a>}
+              <a href={proj.code} className="muted">
+                Código
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="device-frame" aria-hidden="true">
+          <div className="device-frame__bar">
+            <i />
+            <i />
+            <i />
+            <span>{proj.title}</span>
+          </div>
+          <div className="device-frame__screen" key={proj.id}>
+            {(() => {
+              const Screen = SCREENS[proj.id];
+              return <Screen k={left} />;
+            })()}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -700,9 +620,7 @@ export default function App() {
         <Marquee />
         <Manifesto />
         <Experience />
-        <Cases />
-        <EdiStory />
-        <Lab />
+        <Projects />
         <Education />
         <Process />
         <Contact />

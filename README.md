@@ -14,16 +14,14 @@ Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativ
 | Faixa | Duas fileiras de habilidades passando sem parar, em sentidos opostos. |
 | Resumo | A frase fica parada e acende palavra por palavra. |
 | Experiência | Cargos na Sintel com conquistas e números que contam até o valor. |
-| Cases | A rolagem vertical vira horizontal: os três cases deslizam de lado. |
-| EDI por dentro | A mensagem EDI abre um segmento por vez, com a explicação de cada um. |
+| Projetos | Uma tela fica parada e cada projeto abre passo a passo: o EDI separa os segmentos, o Muv monta o roteiro dia a dia e o sessão. escolhe a sugestão. |
 | Formação | Estudos, certificações e idiomas com barras que se preenchem. |
 | Processo | A linha do tempo se desenha e cada passo acende. |
-| Projetos pessoais | Cards que inclinam e acendem seguindo o mouse. |
 | Contato | O card cresce na tela, com WhatsApp, e-mail e botão de copiar. Um botão do WhatsApp flutua depois da abertura. |
 
-| Cases | EDI por dentro |
+| EDI Inspector abrindo | sessão. abrindo |
 |---|---|
-| ![Cases na horizontal](./docs/cases.png) | ![Segmentos abrindo](./docs/edi.png) |
+| ![EDI Inspector](./docs/cases.png) | ![sessão.](./docs/edi.png) |
 
 ## Cases
 
@@ -56,7 +54,7 @@ npm run dev
 
 ## Onde mexer
 
-- **Textos:** `src/App.jsx` — experiência em `JOBS`, formação em `EDUCATION`, certificações em `CERTS`, idiomas em `LANGS`, cases em `CASES`, projetos pessoais em `LAB`, resumo em `MANIFESTO`.
+- **Textos:** `src/App.jsx` — experiência em `JOBS`, formação em `EDUCATION`, certificações em `CERTS`, idiomas em `LANGS`, cases em `CASES`, resumo em `MANIFESTO`.
 - **Foto:** troque `public/isabelly.jpg`.
 - **Cores e fontes:** começo do `src/styles.css` (variáveis em `:root`).
-- **Velocidade dos efeitos:** a altura de cada seção no CSS (`.manifesto`, `.cases`, `.story`, `.process`). Quanto mais alta, mais devagar.
+- **Velocidade dos efeitos:** a altura de cada seção no CSS (`.manifesto`, `.projects`, `.process`). Quanto mais alta, mais devagar.
