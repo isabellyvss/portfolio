@@ -8,15 +8,7 @@ const WHATS_LABEL = '(11) 95891-2670';
 /* ------------------------------------------------------------------ */
 /* Abertura                                                            */
 /* ------------------------------------------------------------------ */
-const WORDS = ['telas claras.', 'fluxos leves.', 'coisas lindas.'];
-
 function Hero() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2400);
-    return () => clearInterval(t);
-  }, []);
-
   return (
     <header className="hero" id="topo">
       <nav className="nav wrap">
@@ -24,56 +16,56 @@ function Hero() {
           isabelly<span>.</span>
         </a>
         <div className="nav__links">
-          <a href="#cases">Cases</a>
-          <a href="#lab">Lab</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#contato" className="nav__cta">Bora conversar</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#cases">Projetos</a>
+          <a href="#formacao">Formação</a>
+          <a href="#contato" className="nav__cta">Contato</a>
         </div>
       </nav>
 
       <div className="hero__grid wrap">
         <div className="hero__body">
           <p className="pill hero__in" style={{ '--d': '0ms' }}>
-            <span className="pill__dot" /> UX/UI Designer &amp; Front-end · São Paulo
+            <span className="pill__dot" /> Disponível para novas oportunidades · São Paulo
           </p>
           <h1 className="hero__title">
-            <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Transformo sistemas</span>
-            <span className="hero__line hero__in" style={{ '--d': '200ms' }}>que assustam em</span>
-            <span className="hero__line hero__in" style={{ '--d': '300ms' }}>
-              <span className="hero__word" key={i}>
-                {WORDS[i]}
-              </span>
-            </span>
+            <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Isabelly</span>
+            <span className="hero__line hero__in" style={{ '--d': '200ms' }}>Swiecik</span>
           </h1>
+          <p className="hero__role hero__in" style={{ '--d': '300ms' }}>
+            UX/UI Designer <i>·</i> Front-end <i>·</i> Analista de Implementação
+          </p>
           <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
-            Oi, eu sou a Isabelly. Passei 3 anos do lado de dentro de integrações B2B e EDI no setor automotivo. Agora uso
-            tudo o que aprendi para desenhar interfaces que qualquer pessoa entende de primeira.
+            3 anos de experiência com integrações B2B e EDI no setor automotivo, atendendo clientes no Brasil, nos EUA,
+            no México e na China. Foco em interfaces claras para sistemas complexos.
           </p>
           <div className="hero__cta hero__in" style={{ '--d': '600ms' }}>
-            <a className="btn btn--primary" href="#cases">
-              Ver meu trabalho
+            <a className="btn btn--primary" href="#experiencia">
+              Ver experiência
             </a>
             <a className="btn btn--ghost" href={WHATS}>
-              <WhatsIcon /> Chamar no WhatsApp
+              <WhatsIcon /> WhatsApp
+            </a>
+            <a className="btn btn--ghost" href="https://www.linkedin.com/in/isabellyswiecik">
+              LinkedIn
             </a>
           </div>
         </div>
 
         <div className="hero__photo hero__in" style={{ '--d': '300ms' }}>
           <div className="photo">
-            <img src="/isabelly.jpg" alt="Foto de Isabelly Swiecik" width="420" height="540" />
+            <img src="/isabelly.jpg" alt="Foto de Isabelly Swiecik" width="492" height="800" />
           </div>
           <svg className="photo__ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
             </defs>
             <text>
-              <textPath href="#circulo">disponível para novos projetos ✦ disponível para novos projetos ✦</textPath>
+              <textPath href="#circulo">ux/ui ✦ front-end ✦ integrações ✦ ux/ui ✦ front-end ✦ integrações ✦</textPath>
             </text>
           </svg>
-          <span className="sticker sticker--a">+3 anos em B2B</span>
-          <span className="sticker sticker--b">PT · EN · ES</span>
-          <span className="sticker sticker--c">♥ UX</span>
+          <span className="sticker sticker--a">3 anos em B2B e EDI</span>
+          <span className="sticker sticker--b">Inglês C1</span>
         </div>
       </div>
 
@@ -123,14 +115,14 @@ function Marquee() {
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  'Já atendi 30 chamados num dia só. Cada um era alguém travado numa tela confusa. Hoje eu desenho para que esse telefone pare de tocar.';
+  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Cada chamado mostrava onde uma tela confundia alguém. Hoje uso essa experiência para desenhar interfaces que funcionam de primeira.';
 
 function Manifesto() {
   const words = MANIFESTO.split(' ');
   const [ref, p] = useScrollProgress(words.length * 2);
   const lit = Math.round(p * words.length * 1.15);
   return (
-    <section className="manifesto" id="manifesto" ref={ref} aria-label="Manifesto">
+    <section className="manifesto" id="manifesto" ref={ref} aria-label="Resumo">
       <div className="sticky">
         <p className="manifesto__text wrap">
           {words.map((w, n) => (
@@ -251,8 +243,7 @@ function Cases() {
       <div className="sticky cases__sticky">
         <div className="cases__head wrap">
           <h2 id="cases-title">
-            Três problemas reais.<br />
-            <em>Três telas que resolvem.</em>
+            Projetos em <em>destaque</em>
           </h2>
           <p>Role para ver →</p>
         </div>
@@ -308,10 +299,10 @@ function EdiStory() {
       <div className="sticky story__sticky wrap">
         <div className="story__text">
           <p className="eyebrow">Por dentro do EDI Inspector</p>
-          <h2 id="story-title">Do código que ninguém lê à tela que todo mundo entende.</h2>
+          <h2 id="story-title">Como o EDI Inspector deixa uma mensagem EDI legível.</h2>
           <p className="muted">
-            Role e veja a ferramenta abrir a mensagem, um segmento por vez. Esse é o tipo de complexidade que eu gosto
-            de transformar em tela clara.
+            Role para ver a ferramenta separar a mensagem em segmentos e explicar cada um. É o tipo de problema que
+            junta minha experiência com integração e meu trabalho com interface.
           </p>
           <ol className="story__steps" aria-label="Progresso">
             {SEGS.map((s, n) => (
@@ -392,8 +383,8 @@ function Lab() {
   return (
     <section className="lab wrap" id="lab" aria-labelledby="lab-title">
       <div className="lab__head" data-reveal>
-        <p className="eyebrow">Lab</p>
-        <h2 id="lab-title">Coisas que eu construo por pura curiosidade.</h2>
+        <p className="eyebrow">Estudos e experimentos</p>
+        <h2 id="lab-title">Projetos pessoais</h2>
       </div>
       <div className="lab__grid">
         {LAB.map((p) => (
@@ -427,6 +418,70 @@ function Lab() {
 /* ------------------------------------------------------------------ */
 /* Sobre                                                               */
 /* ------------------------------------------------------------------ */
+const JOBS = [
+  {
+    role: 'Analista de Implementação de Projetos',
+    org: 'Sintel S.A.',
+    period: 'set/2026 – atual',
+    items: [
+      'Conduzo projetos de implementação de integrações B2B para clientes do setor automotivo.',
+      'Entreguei a implementação de um cliente nos EUA; hoje atuo em um projeto para a China e já atendi o México.',
+      'Escrevo especificações EDI e manuais de implementação para clientes e para o time.',
+    ],
+  },
+  {
+    role: 'Analista de Sistemas Júnior',
+    org: 'Sintel S.A.',
+    period: 'set/2024 – set/2026',
+    items: [
+      'Suporte técnico B2B com média de 20 a 30 chamados por dia, em português, inglês e espanhol.',
+      'Monitoramento de integrações EDI e fluxos de dados B2B com Nagios.',
+      'Reduzi o onboarding de novos parceiros de cerca de 1 mês para cerca de 2 semanas.',
+    ],
+  },
+  {
+    role: 'Analista de Sistemas Trainee',
+    org: 'Sintel S.A.',
+    period: 'ago/2023 – set/2024',
+    items: ['Atendimento a parceiros, análise de mensagens EDI e apoio às integrações com ERPs.'],
+  },
+];
+
+function Experience() {
+  return (
+    <section className="exp wrap" id="experiencia" aria-labelledby="exp-title">
+      <div className="exp__head" data-reveal>
+        <p className="eyebrow">Experiência</p>
+        <h2 id="exp-title">Trajetória profissional</h2>
+      </div>
+      <ol className="exp__list">
+        {JOBS.map((j) => (
+          <li key={j.role} className="job" data-reveal>
+            <div className="job__meta">
+              <span className="job__period">{j.period}</span>
+              <span className="job__org">{j.org}</span>
+            </div>
+            <div className="job__body">
+              <h3>{j.role}</h3>
+              <ul>
+                {j.items.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="exp__stats">
+        <Stat value={3} suffix=" anos" label="em sistemas B2B, EDI e integrações" />
+        <Stat value={30} prefix="até " label="chamados atendidos por dia no suporte" />
+        <Stat value={50} prefix="~" suffix="%" label="menos tempo no onboarding de parceiros" />
+        <Stat value={4} suffix=" países" label="Brasil, EUA, México e China" />
+      </div>
+    </section>
+  );
+}
+
 function Stat({ value, suffix = '', label, prefix = '' }) {
   const [ref, n] = useCountUp(value);
   return (
@@ -441,28 +496,76 @@ function Stat({ value, suffix = '', label, prefix = '' }) {
   );
 }
 
-function About() {
+const EDUCATION = [
+  { title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', org: 'Cruzeiro do Sul Virtual', period: '2026 – jun/2027 · em andamento' },
+  { title: 'Carreira Desenvolvimento Front-End com React', org: 'Alura', period: 'desde nov/2026 · em andamento' },
+  { title: 'Técnico em Logística', org: 'ETEC Lauro Gomes', period: '2021 – 2022' },
+];
+
+const CERTS = [
+  { title: 'EF SET English Certificate — C1 Advanced', org: 'EF SET', year: '2026' },
+  { title: 'Movetech — Magalu Cloud (100h), uma das 30 mulheres selecionadas no Brasil', org: 'Magalu Cloud', year: '2026' },
+  { title: 'Java Development', org: 'FIAP', year: '2026' },
+  { title: 'Python Development (80h)', org: 'FIAP', year: '2026' },
+  { title: 'DevOps — série de 5 cursos', org: 'University of California, Davis', year: '2026' },
+  { title: 'Trilha AWS Certified Cloud Practitioner', org: 'Alura', year: '2026' },
+  { title: 'Padrões arquiteturais de software', org: 'Alura', year: '2026' },
+];
+
+const LANGS = [
+  { name: 'Português', level: 'Nativo', pct: 100 },
+  { name: 'Inglês', level: 'Avançado (C1)', pct: 88 },
+  { name: 'Espanhol', level: 'Intermediário', pct: 60 },
+];
+
+function Education() {
   return (
-    <section className="about wrap" id="sobre" aria-labelledby="sobre-title">
-      <div className="about__text">
-        <h2 id="sobre-title" data-reveal>
-          Do suporte ao design, <em>sempre do lado de quem usa.</em>
-        </h2>
-        <p data-reveal>
-          Comecei no suporte técnico B2B, atendendo de 20 a 30 chamados por dia, e hoje sou analista de implementação
-          de projetos, com clientes nos EUA, no México e na China. Foi aí que descobri o que mais gosto: entender a dor
-          de quem usa o sistema e transformar isso numa tela clara.
-        </p>
-        <p data-reveal>
-          Estou concluindo Análise e Desenvolvimento de Sistemas e estudando front-end com React. Falo português,
-          inglês e espanhol.
-        </p>
+    <section className="edu wrap" id="formacao" aria-labelledby="edu-title">
+      <div className="exp__head" data-reveal>
+        <p className="eyebrow">Formação</p>
+        <h2 id="edu-title">Estudos, certificações e idiomas</h2>
       </div>
-      <div className="about__stats">
-        <Stat value={3} suffix=" anos" label="em sistemas B2B, EDI e integrações" />
-        <Stat value={50} suffix="%" label="menos tempo no onboarding de parceiros (de ~1 mês para ~2 semanas)" />
-        <Stat value={3} suffix=" países" label="em projetos de implementação" />
-        <Stat value={3} suffix=" idiomas" label="português, inglês e espanhol" />
+      <div className="edu__grid">
+        <div className="edu__col" data-reveal>
+          <h3>Formação</h3>
+          <ul className="edu__list">
+            {EDUCATION.map((e) => (
+              <li key={e.title}>
+                <strong>{e.title}</strong>
+                <span>
+                  {e.org} · {e.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <h3>Idiomas</h3>
+          <ul className="langs">
+            {LANGS.map((l) => (
+              <li key={l.name}>
+                <div>
+                  <strong>{l.name}</strong>
+                  <span>{l.level}</span>
+                </div>
+                <span className="langs__bar" aria-hidden="true">
+                  <span style={{ '--w': `${l.pct}%` }} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="edu__col" data-reveal>
+          <h3>Certificações</h3>
+          <ul className="edu__list">
+            {CERTS.map((c) => (
+              <li key={c.title}>
+                <strong>{c.title}</strong>
+                <span>
+                  {c.org} · {c.year}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -485,7 +588,7 @@ function Process() {
     <section className="process" id="processo" ref={ref} aria-labelledby="processo-title">
       <div className="sticky process__sticky wrap">
         <div className="process__head">
-          <h2 id="processo-title">Meu jeito de fazer</h2>
+          <h2 id="processo-title">Como eu trabalho</h2>
           <ul className="tools">
             {['Figma', 'Pesquisa com usuários', 'Prototipação', 'React', 'Java', 'APIs REST'].map((t) => (
               <li key={t}>{t}</li>
@@ -526,9 +629,9 @@ function Contact() {
     <section className="contact wrap" id="contato" aria-labelledby="contato-title">
       <div className="contact__card" data-reveal>
         <h2 id="contato-title">
-          Bora tirar uma ideia do papel <em>e fazer todo mundo querer usar?</em>
+          Vamos <em>conversar?</em>
         </h2>
-        <p>Aberta a oportunidades em UX/UI, Product Design e front-end. Respondo rapidinho.</p>
+        <p>Disponível para oportunidades em UX/UI, Product Design e Front-end.</p>
         <div className="contact__actions">
           <a className="btn btn--whats" href={WHATS}>
             <WhatsIcon /> {WHATS_LABEL}
@@ -595,10 +698,11 @@ export default function App() {
       <main>
         <Marquee />
         <Manifesto />
+        <Experience />
         <Cases />
         <EdiStory />
         <Lab />
-        <About />
+        <Education />
         <Process />
         <Contact />
       </main>

@@ -389,3 +389,59 @@ h2 em { font-style: normal; color: var(--accent); }
 .nav__links { align-items: center; }
 .hero__title { font-size: clamp(40px, 5.3vw, 78px); line-height: 1.02; }
 @media (max-width: 900px) { .hero__title { font-size: clamp(38px, 11vw, 60px); } }
+
+/* =================== v3: currículo =================== */
+.hero__title { font-size: clamp(52px, 7.4vw, 112px); line-height: 0.95; }
+.hero__line:nth-child(2) { color: var(--accent); }
+.hero__role { margin: 0; font: 600 clamp(18px, 2vw, 24px) var(--display); color: var(--text); }
+.hero__role i { font-style: normal; color: var(--accent); padding: 0 6px; }
+.photo { aspect-ratio: 492 / 800; border-radius: 220px 220px 32px 32px; }
+.hero__photo { width: min(340px, 100%); }
+.sticker--a { top: 14%; right: -40px; }
+.sticker--b { top: 52%; right: -30px; }
+@media (max-width: 900px) {
+  .hero__photo { width: min(240px, 64vw); }
+  .hero__title { font-size: clamp(48px, 14vw, 72px); }
+}
+
+.exp, .edu { padding: 140px 0 40px; display: flex; flex-direction: column; gap: 44px; }
+.exp__head { display: flex; flex-direction: column; gap: 12px; }
+.exp__head h2 { margin: 0; font-size: clamp(34px, 4.6vw, 56px); }
+.exp__list { position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.job {
+  display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 30px; border-radius: 24px;
+  background: var(--surface); border: 1px solid #232a57; transition: border-color 0.3s, opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.job:hover { border-color: #4a5299; }
+.job__meta { display: flex; flex-direction: column; gap: 6px; }
+.job__period { font: 600 15px var(--display); color: var(--accent); }
+.job__org { color: var(--muted); font-size: 15px; }
+.job__body h3 { margin: 0 0 12px; font-size: 24px; }
+.job__body ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.job__body li { position: relative; padding-left: 20px; color: var(--muted); line-height: 1.6; }
+.job__body li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.job:nth-child(2) { transition-delay: 0s, 0.08s, 0.08s; }
+.job:nth-child(3) { transition-delay: 0s, 0.16s, 0.16s; }
+.exp__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) {
+  .job { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+  .exp__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat strong { font-size: 34px; }
+}
+
+.edu__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.edu__col { padding: 32px; border-radius: 24px; background: var(--surface); border: 1px solid #232a57; display: flex; flex-direction: column; gap: 18px; }
+.edu__col h3 { margin: 8px 0 0; font-size: 20px; color: var(--accent); }
+.edu__col h3:first-child { margin-top: 0; }
+.edu__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.edu__list li { display: flex; flex-direction: column; gap: 3px; padding-bottom: 14px; border-bottom: 1px solid #232a57; }
+.edu__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.edu__list strong { font-weight: 600; line-height: 1.4; }
+.edu__list span { color: var(--dim); font-size: 14px; }
+.langs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.langs li > div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.langs li > div span { color: var(--muted); font-size: 14px; }
+.langs__bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.langs__bar span { display: block; height: 100%; width: var(--w); background: var(--accent); border-radius: 3px; transform: scaleX(0); transform-origin: left; transition: transform 1.2s 0.3s var(--ease); }
+.is-in .langs__bar span { transform: scaleX(1); }
+@media (max-width: 900px) { .edu__grid { grid-template-columns: 1fr; } .edu__col { padding: 24px; } }
