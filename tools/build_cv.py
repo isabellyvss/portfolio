@@ -154,8 +154,59 @@ DATA = {
 }
 
 
-def build(lang, outdir):
+import copy
+
+UX = {
+    'pt': {
+        'file': 'curriculo-ux-isabelly-swiecik.pdf',
+        'title': 'UX/UI Designer e Desenvolvedora Front-end | Experiência em sistemas B2B',
+        'summary': ('Designer de interfaces e desenvolvedora front-end com 3 anos de experiência em sistemas B2B e '
+                    'integrações EDI no setor automotivo. Vivência direta com usuários no suporte técnico, onde entendi '
+                    'onde as telas confundem e como os processos realmente funcionam. Desenho e construo interfaces em '
+                    'React para tornar sistemas complexos claros, com foco em usabilidade e acessibilidade.'),
+        'skills': [
+            '<b>UX/UI:</b> design de interfaces, prototipação, arquitetura de informação, redução de carga cognitiva, acessibilidade',
+            '<b>Front-end:</b> React, Vite, JavaScript, HTML, CSS, animações e microinterações, Git e GitHub',
+            '<b>Domínio técnico:</b> integrações B2B e EDI (EDIFACT, X12, RND), ERPs, APIs REST, SQL, Java',
+        ],
+        'projects': [
+            ('EDI Inspector', 'edinspector.vercel.app',
+             'Transformei mensagens EDI ilegíveis em uma interface que separa, explica e valida cada segmento. Design e desenvolvimento em React.'),
+            ('sessão.', 'sessao-alpha.vercel.app',
+             'Conceito de redesign de streaming: troquei o catálogo infinito por uma sugestão com motivo, com base em sensação e tempo disponível. Protótipo funcional em React.'),
+            ('Portfólio', 'github.com/isabellyvss/portfolio',
+             'Site pessoal com narrativa de scroll, animações e acessibilidade (respeita redução de movimento). React.'),
+        ],
+    },
+    'en': {
+        'file': 'resume-ux-isabelly-swiecik.pdf',
+        'title': 'UX/UI Designer and Front-end Developer | B2B Systems Background',
+        'summary': ('UX/UI designer and front-end developer with 3 years of experience in B2B systems and EDI integrations '
+                    'in the automotive industry. Hands-on user contact in technical support taught me where interfaces '
+                    'confuse people and how processes really work. I design and build React interfaces that make complex '
+                    'systems clear, with a focus on usability and accessibility.'),
+        'skills': [
+            '<b>UX/UI:</b> interface design, prototyping, information architecture, cognitive load reduction, accessibility',
+            '<b>Front-end:</b> React, Vite, JavaScript, HTML, CSS, motion and micro-interactions, Git/GitHub',
+            '<b>Domain:</b> B2B and EDI integrations (EDIFACT, X12, RND), ERPs, REST APIs, SQL, Java',
+        ],
+        'projects': [
+            ('EDI Inspector', 'edinspector.vercel.app',
+             'Turned unreadable EDI messages into an interface that splits, explains and validates each segment. Designed and built in React.'),
+            ('sessão.', 'sessao-alpha.vercel.app',
+             'Streaming redesign concept that replaces endless browsing with one explained pick based on mood and time. Working React prototype.'),
+            ('Portfolio', 'github.com/isabellyvss/portfolio',
+             'Personal site with scroll storytelling, motion and accessibility (honors reduced motion). React.'),
+        ],
+    },
+}
+
+
+def build(lang, outdir, ux=False):
     d = DATA[lang]
+    if ux:
+        d = copy.deepcopy(d)
+        d.update(UX[lang])
     doc = SimpleDocTemplate(
         f'{outdir}/{d["file"]}', pagesize=d['page'],
         leftMargin=0.7 * inch, rightMargin=0.7 * inch, topMargin=0.45 * inch, bottomMargin=0.45 * inch,
@@ -166,12 +217,19 @@ def build(lang, outdir):
     s += section(d['summary_h']) + [Paragraph(d['summary'], body)]
     s += section(d['skills_h']) + [Paragraph(x, ParagraphStyle('sk', parent=body, spaceAfter=1)) for x in d['skills']]
     s.append(Paragraph(f"<b>{d['lang_h']}:</b> {d['langs']}", body))
-    s += section(d['exp_h'])
-    for r, sub, items in d['jobs']:
-        s.append(entry(r, sub, items))
-    s += section(d['proj_h'])
-    for t, url, desc in d['projects']:
-        s.append(Paragraph(f'<b>{t}</b> ({url}): {desc}', ParagraphStyle('pd', parent=body, spaceAfter=3)))
+    def exp():
+        out = section(d['exp_h'])
+        for r, sub, items in d['jobs']:
+            out.append(entry(r, sub, items))
+        return out
+
+    def proj():
+        out = section(d['proj_h'])
+        for t, url, desc in d['projects']:
+            out.append(Paragraph(f'<b>{t}</b> ({url}): {desc}', ParagraphStyle('pd', parent=body, spaceAfter=3)))
+        return out
+
+    s += (proj() + exp()) if ux else (exp() + proj())
     s += section(d['edu_h'])
     for t, sub in d['edu']:
         s.append(Paragraph(f'<b>{t}</b> · {sub}', ParagraphStyle('ed', parent=body, spaceAfter=2)))
@@ -183,3 +241,4 @@ if __name__ == '__main__':
     out = sys.argv[1]
     for lang in ('pt', 'en'):
         build(lang, out)
+        build(lang, out, ux=True)

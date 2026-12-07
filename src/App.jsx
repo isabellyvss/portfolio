@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import { useCountUp, usePageProgress, useReveal, useScrollProgress } from './hooks.js';
 
 const EMAIL = 'swiecik01@gmail.com';
@@ -661,6 +662,118 @@ function Contact() {
 }
 
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Abertura com contador + rolagem suave + botões magnéticos            */
+/* ------------------------------------------------------------------ */
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function Loader() {
+  const seen = (() => {
+    try {
+      return sessionStorage.getItem('intro') === '1';
+    } catch {
+      return false;
+    }
+  })();
+  const [n, setN] = useState(0);
+  const [done, setDone] = useState(seen || calm());
+  useEffect(() => {
+    if (done) return undefined;
+    const start = performance.now();
+    let raf = 0;
+    const tick = (t) => {
+      const k = Math.min((t - start) / 1300, 1);
+      setN(Math.round(100 * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else
+        setTimeout(() => {
+          setDone(true);
+          try {
+            sessionStorage.setItem('intro', '1');
+          } catch {
+            /* sem armazenamento */
+          }
+        }, 250);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [done]);
+  if (done) return null;
+  return (
+    <div className={`loader ${n === 100 ? 'is-out' : ''}`} aria-hidden="true">
+      <span className="loader__name">
+        isabelly<i>.</i>
+      </span>
+      <span className="loader__num">{n}</span>
+      <span className="loader__bar" style={{ transform: `scaleX(${n / 100})` }} />
+    </div>
+  );
+}
+
+function useSmoothScroll() {
+  useEffect(() => {
+    if (calm()) return undefined;
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    let raf = 0;
+    const loop = (t) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: 0 });
+    };
+    document.addEventListener('click', onClick);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('click', onClick);
+      lenis.destroy();
+    };
+  }, []);
+}
+
+function useMagnetic() {
+  useEffect(() => {
+    if (calm() || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    const move = (e) => {
+      const el = e.target.closest && e.target.closest('.btn, .nav__cta, .fab');
+      document.querySelectorAll('.is-magnet').forEach((x) => {
+        if (x !== el) {
+          x.classList.remove('is-magnet');
+          x.style.translate = '';
+        }
+      });
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) * 0.25;
+      const y = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      el.classList.add('is-magnet');
+      el.style.translate = `${x}px ${y}px`;
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+}
+
+function useHeroTilt() {
+  useEffect(() => {
+    if (calm() || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    const move = (e) => {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      document.documentElement.style.setProperty('--mx', x.toFixed(3));
+      document.documentElement.style.setProperty('--my', y.toFixed(3));
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+}
+
 function CursorGlow() {
   const glow = useRef(null);
   const dot = useRef(null);
@@ -718,12 +831,16 @@ function FloatingWhats() {
 export default function App() {
   const bar = usePageProgress();
   useReveal();
+  useSmoothScroll();
+  useMagnetic();
+  useHeroTilt();
   return (
     <>
       <div className="progress" ref={bar} aria-hidden="true" />
       <a className="skip" href="#cases">
         Pular para os cases
       </a>
+      <Loader />
       <CursorGlow />
       <Hero />
       <main>

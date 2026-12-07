@@ -54,12 +54,21 @@ npm run dev
 
 ## Currículos
 
-Os arquivos `public/curriculo-isabelly-swiecik.pdf` (PT-BR, A4) e `public/resume-isabelly-swiecik.pdf` (EN-US, Letter) seguem o padrão ATS: uma coluna, títulos padrão, texto selecionável e sem imagens. Para gerar de novo depois de editar `tools/build_cv.py`:
+Quatro versões, todas no padrão ATS (uma coluna, títulos padrão, texto selecionável e sem imagens):
+
+- `curriculo-isabelly-swiecik.pdf` e `resume-isabelly-swiecik.pdf`: foco em implementação, EDI e suporte (PT-BR em A4, EN-US em Letter). São os que o site oferece.
+- `curriculo-ux-isabelly-swiecik.pdf` e `resume-ux-isabelly-swiecik.pdf`: foco em UX/UI e front-end, para vagas de design.
+
+Eles seguem o padrão ATS: uma coluna, títulos padrão, texto selecionável e sem imagens. Para gerar de novo depois de editar `tools/build_cv.py`:
 
 ```bash
 pip install reportlab
 python tools/build_cv.py public
 ```
+
+## Prévia do link
+
+`public/og.png` é a imagem que aparece quando o link é compartilhado. Depois do deploy, troque `/og.png` no `index.html` pelo endereço completo (ex.: `https://SEU-LINK.vercel.app/og.png`), porque WhatsApp e LinkedIn só leem endereço completo.
 
 ## Onde mexer
 
