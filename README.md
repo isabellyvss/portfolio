@@ -52,6 +52,15 @@ npm run dev
 2. Clique em **Deploy** (a Vercel reconhece o Vite sozinha).
 3. Troque o `SEU-LINK` lá em cima pelo endereço gerado.
 
+## Currículos
+
+Os arquivos `public/curriculo-isabelly-swiecik.pdf` (PT-BR, A4) e `public/resume-isabelly-swiecik.pdf` (EN-US, Letter) seguem o padrão ATS: uma coluna, títulos padrão, texto selecionável e sem imagens. Para gerar de novo depois de editar `tools/build_cv.py`:
+
+```bash
+pip install reportlab
+python tools/build_cv.py public
+```
+
 ## Onde mexer
 
 - **Textos:** `src/App.jsx` — experiência em `JOBS`, formação em `EDUCATION`, certificações em `CERTS`, idiomas em `LANGS`, cases em `CASES`, resumo em `MANIFESTO`.
