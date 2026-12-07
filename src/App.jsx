@@ -26,18 +26,19 @@ function Hero() {
       <div className="hero__grid wrap">
         <div className="hero__body">
           <p className="pill hero__in" style={{ '--d': '0ms' }}>
-            <span className="pill__dot" /> Disponível para novas oportunidades · São Paulo
+            <span className="pill__dot" /> São Paulo · Português, inglês e espanhol
           </p>
           <h1 className="hero__title">
             <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Isabelly</span>
             <span className="hero__line hero__in" style={{ '--d': '200ms' }}>Swiecik</span>
           </h1>
           <p className="hero__role hero__in" style={{ '--d': '300ms' }}>
-            UX/UI Designer <i>·</i> Front-end <i>·</i> Analista de Implementação
+            Implementação de Projetos <i>·</i> Integrações B2B e EDI <i>·</i> UX/UI
           </p>
           <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
-            3 anos de experiência com integrações B2B e EDI no setor automotivo, atendendo clientes no Brasil, nos EUA,
-            no México e na China. Foco em interfaces claras para sistemas complexos.
+            3 anos no setor automotivo entre suporte técnico, integrações EDI e implementação de projetos, com clientes no
+            Brasil, nos EUA, no México e na China. Também desenho interfaces e desenvolvo front-end, sempre pensando em
+            quem vai usar o sistema.
           </p>
           <div className="hero__cta hero__in" style={{ '--d': '600ms' }}>
             <a className="btn btn--primary" href="#experiencia">
@@ -61,7 +62,7 @@ function Hero() {
               <path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
             </defs>
             <text>
-              <textPath href="#circulo">ux/ui ✦ front-end ✦ integrações ✦ ux/ui ✦ front-end ✦ integrações ✦</textPath>
+              <textPath href="#circulo">implementação ✦ edi ✦ ux/ui ✦ implementação ✦ edi ✦ ux/ui ✦</textPath>
             </text>
           </svg>
           <span className="sticker sticker--a">3 anos em B2B e EDI</span>
@@ -87,12 +88,12 @@ function WhatsIcon() {
 /* ------------------------------------------------------------------ */
 /* Faixa infinita                                                       */
 /* ------------------------------------------------------------------ */
-const SKILLS = ['Figma', 'UX Research', 'Design Systems', 'Prototipação', 'React', 'Acessibilidade', 'Java', 'APIs REST', 'EDI', 'SQL'];
+const SKILLS = ['Implementação de projetos', 'EDI · EDIFACT · X12 · RND', 'Suporte B2B', 'ERPs e SAP', 'Nagios', 'SQL', 'Java', 'APIs REST', 'Figma', 'UX/UI', 'React'];
 
 function Marquee() {
   const row = [...SKILLS, ...SKILLS];
   return (
-    <div className="marquee" aria-label="Habilidades: Figma, UX Research, Design Systems, Prototipação, React, Acessibilidade, Java, APIs REST, EDI, SQL">
+    <div className="marquee" aria-label="Habilidades: implementação de projetos, EDI (EDIFACT, X12, RND), suporte B2B, ERPs e SAP, Nagios, SQL, Java, APIs REST, Figma, UX/UI, React">
       <div className="marquee__row" aria-hidden="true">
         {row.map((t, n) => (
           <span key={n}>
@@ -115,7 +116,7 @@ function Marquee() {
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Cada chamado mostrava onde uma tela confundia alguém. Hoje uso essa experiência para desenhar interfaces que funcionam de primeira.';
+  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Aprendi a entender o problema do cliente antes de resolver. Hoje levo isso para cada implementação, cada integração e cada tela que desenho.';
 
 function Manifesto() {
   const words = MANIFESTO.split(' ');
@@ -301,8 +302,8 @@ function EdiStory() {
           <p className="eyebrow">Por dentro do EDI Inspector</p>
           <h2 id="story-title">Como o EDI Inspector deixa uma mensagem EDI legível.</h2>
           <p className="muted">
-            Role para ver a ferramenta separar a mensagem em segmentos e explicar cada um. É o tipo de problema que
-            junta minha experiência com integração e meu trabalho com interface.
+            Role para ver a ferramenta separar a mensagem em segmentos e explicar cada um. Um projeto que nasceu do meu
+            dia a dia com EDI e junta integração e interface.
           </p>
           <ol className="story__steps" aria-label="Progresso">
             {SEGS.map((s, n) => (
@@ -575,10 +576,10 @@ function Education() {
 /* Processo: a linha desenha e os passos acendem                        */
 /* ------------------------------------------------------------------ */
 const STEPS = [
-  ['Escutar', 'Converso com quem usa e entendo onde dói antes de abrir o Figma. No suporte, ouvi isso todos os dias.'],
-  ['Simplificar', 'Organizo a informação para o usuário achar primeiro o que mais precisa, e deixo o resto para a hora certa.'],
-  ['Desenhar', 'Telas bonitas, consistentes e acessíveis, prototipadas no Figma e testadas com gente de verdade.'],
-  ['Construir', 'Como também programo, desenho o que dá para implementar e converso de igual para igual com o time de dev.'],
+  ['Entender', 'Converso com o cliente e com quem usa o sistema para entender o processo e onde ele trava.'],
+  ['Especificar', 'Transformo a necessidade em especificação clara: mensagens EDI, fluxos, telas e o que cada parte precisa.'],
+  ['Construir', 'Configuro integrações, testo com o parceiro e, quando o problema é de interface, desenho e prototipo a solução.'],
+  ['Acompanhar', 'Fico junto no go-live e no hypercare, monitoro os fluxos e documento tudo para o time e para o cliente.'],
 ];
 
 function Process() {
@@ -590,7 +591,7 @@ function Process() {
         <div className="process__head">
           <h2 id="processo-title">Como eu trabalho</h2>
           <ul className="tools">
-            {['Figma', 'Pesquisa com usuários', 'Prototipação', 'React', 'Java', 'APIs REST'].map((t) => (
+            {['EDI', 'ERPs', 'Nagios', 'SQL', 'APIs REST', 'Figma', 'React'].map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
@@ -631,7 +632,7 @@ function Contact() {
         <h2 id="contato-title">
           Vamos <em>conversar?</em>
         </h2>
-        <p>Disponível para oportunidades em UX/UI, Product Design e Front-end.</p>
+        <p>Implementação de projetos, integrações B2B e EDI, suporte técnico ou UX/UI: me chama para conversar.</p>
         <div className="contact__actions">
           <a className="btn btn--whats" href={WHATS}>
             <WhatsIcon /> {WHATS_LABEL}

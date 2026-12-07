@@ -1,6 +1,6 @@
 # Isabelly Swiecik — Portfólio e currículo
 
-UX/UI Designer, Front-end e Analista de Implementação. Site com narrativa de scroll: as seções ficam paradas na tela enquanto o conteúdo vai abrindo.
+Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativa de scroll: as seções ficam paradas na tela enquanto o conteúdo vai abrindo.
 
 **[Ver o site no ar](https://SEU-LINK.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com · [WhatsApp](https://wa.me/5511958912670)
 
