@@ -99,7 +99,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; }
 .scroll-hint span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent); animation: wheel 1.8s ease-in-out infinite; }
 
 /* ---------------- manifesto ---------------- */
-.manifesto { height: 260vh; }
+.manifesto { height: 200vh; }
 .manifesto .sticky { display: flex; align-items: center; }
 .manifesto__text { margin: 0 auto; font: 600 clamp(30px, 4.6vw, 64px) / 1.18 var(--display); letter-spacing: -0.02em; }
 .manifesto__text span { color: #2a3160; transition: color 0.35s ease; }

@@ -116,7 +116,7 @@ function Marquee() {
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Aprendi a entender o problema do cliente antes de resolver. Hoje levo isso para cada implementação, cada integração e cada tela que desenho.';
+  'Comecei no suporte técnico. Aprendi a entender o problema antes de resolver, e levo isso para cada projeto.';
 
 function Manifesto() {
   const words = MANIFESTO.split(' ');
@@ -351,7 +351,7 @@ const JOBS = [
     ],
   },
   {
-    role: 'Analista de Sistemas Júnior',
+    role: 'Analista de Suporte Júnior',
     org: 'Sintel S.A.',
     period: 'set/2024 – set/2026',
     items: [
@@ -361,7 +361,7 @@ const JOBS = [
     ],
   },
   {
-    role: 'Analista de Sistemas Trainee',
+    role: 'Analista de Suporte Trainee',
     org: 'Sintel S.A.',
     period: 'ago/2023 – set/2024',
     items: ['Atendimento a parceiros, análise de mensagens EDI e apoio às integrações com ERPs.'],
