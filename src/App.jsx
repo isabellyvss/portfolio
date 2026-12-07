@@ -1,9 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useCountUp, usePageProgress, useReveal, useScrollProgress } from './hooks.js';
 
 const EMAIL = 'swiecik01@gmail.com';
 const WHATS = 'https://wa.me/5511958912670?text=' + encodeURIComponent('Oi, Isabelly! Vi seu portfólio e quero conversar.');
 const WHATS_LABEL = '(11) 95891-2670';
+
+// Título que sobe palavra por palavra quando aparece na tela.
+function Words({ children }) {
+  return String(children)
+    .split(' ')
+    .map((w, n, all) => (
+      <Fragment key={n}>
+        <span className="w">
+          <span style={{ '--i': n }}>{w}</span>
+        </span>
+        {n < all.length - 1 ? ' ' : null}
+      </Fragment>
+    ));
+}
 
 /* ------------------------------------------------------------------ */
 /* Abertura                                                            */
@@ -29,8 +43,20 @@ function Hero() {
             <span className="pill__dot" /> São Paulo · Português, inglês e espanhol
           </p>
           <h1 className="hero__title">
-            <span className="hero__line hero__in" style={{ '--d': '100ms' }}>Isabelly</span>
-            <span className="hero__line hero__in" style={{ '--d': '200ms' }}>Swiecik</span>
+            <span className="hero__line letters" aria-label="Isabelly">
+              {'Isabelly'.split('').map((c, n) => (
+                <span key={n} style={{ '--i': n }} aria-hidden="true">
+                  {c}
+                </span>
+              ))}
+            </span>
+            <span className="hero__line letters" aria-label="Swiecik">
+              {'Swiecik'.split('').map((c, n) => (
+                <span key={n} style={{ '--i': n + 8 }} aria-hidden="true">
+                  {c}
+                </span>
+              ))}
+            </span>
           </h1>
           <p className="hero__role hero__in" style={{ '--d': '300ms' }}>
             Implementação de Projetos <i>·</i> Integrações B2B e EDI <i>·</i> UX/UI
@@ -54,6 +80,8 @@ function Hero() {
         </div>
 
         <div className="hero__photo hero__in" style={{ '--d': '300ms' }}>
+          <div className="blob blob--a" aria-hidden="true" />
+          <div className="blob blob--b" aria-hidden="true" />
           <div className="photo">
             <img src="/isabelly.jpg" alt="Foto de Isabelly Swiecik" width="492" height="800" />
           </div>
@@ -116,22 +144,48 @@ function Marquee() {
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  'Comecei no suporte técnico. Aprendi a entender o problema antes de resolver, e levo isso para cada projeto.';
+  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Aprendi a entender o problema do cliente antes de resolver. Hoje levo isso para cada implementação, cada integração e cada tela que desenho.';
+
+const TICKETS = [
+  ['#1042', 'Parceiro sem receber DESADV'],
+  ['#1043', 'Erro de layout no RND 004'],
+  ['#1044', 'Novo fornecedor para configurar'],
+  ['#1045', 'Fluxo parado no monitoramento'],
+  ['#1046', 'Dúvida sobre etiqueta de embarque'],
+];
 
 function Manifesto() {
   const words = MANIFESTO.split(' ');
   const [ref, p] = useScrollProgress(words.length * 2);
   const lit = Math.round(p * words.length * 1.15);
+  const solved = Math.min(TICKETS.length, Math.floor(p * (TICKETS.length + 1.2)));
+  const count = Math.min(30, Math.round(p * 34));
   return (
     <section className="manifesto" id="manifesto" ref={ref} aria-label="Resumo">
-      <div className="sticky">
-        <p className="manifesto__text wrap">
+      <div className="sticky manifesto__sticky wrap">
+        <p className="manifesto__text">
           {words.map((w, n) => (
             <span key={n} className={n < lit ? 'is-lit' : ''}>
               {w}{' '}
             </span>
           ))}
         </p>
+        <div className="tickets" aria-hidden="true">
+          <div className="tickets__head">
+            <span>Chamados de hoje</span>
+            <strong>
+              {count}
+              <small>/30</small>
+            </strong>
+          </div>
+          {TICKETS.map(([id, t], n) => (
+            <div key={id} className={`ticket ${n < solved ? 'is-done' : ''}`} style={{ '--i': n }}>
+              <span className="ticket__id">{id}</span>
+              <span className="ticket__title">{t}</span>
+              <span className="ticket__status">{n < solved ? 'Resolvido' : 'Aberto'}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -369,13 +423,15 @@ const JOBS = [
 ];
 
 function Experience() {
+  const [ref] = useScrollProgress(100);
   return (
-    <section className="exp wrap" id="experiencia" aria-labelledby="exp-title">
+    <section className="exp wrap" id="experiencia" aria-labelledby="exp-title" ref={ref}>
       <div className="exp__head" data-reveal>
         <p className="eyebrow">Experiência</p>
-        <h2 id="exp-title">Trajetória profissional</h2>
+        <h2 id="exp-title"><Words>Trajetória profissional</Words></h2>
       </div>
       <ol className="exp__list">
+        <span className="exp__line" aria-hidden="true" />
         {JOBS.map((j) => (
           <li key={j.role} className="job" data-reveal>
             <div className="job__meta">
@@ -444,7 +500,7 @@ function Education() {
     <section className="edu wrap" id="formacao" aria-labelledby="edu-title">
       <div className="exp__head" data-reveal>
         <p className="eyebrow">Formação</p>
-        <h2 id="edu-title">Estudos, certificações e idiomas</h2>
+        <h2 id="edu-title"><Words>Estudos, certificações e idiomas</Words></h2>
       </div>
       <div className="edu__grid">
         <div className="edu__col" data-reveal>
@@ -547,8 +603,17 @@ function Contact() {
   };
 
   return (
-    <section className="contact wrap" id="contato" aria-labelledby="contato-title">
-      <div className="contact__card" data-reveal>
+    <section className="contact" id="contato" aria-labelledby="contato-title">
+      <div className="contact__marquee" aria-hidden="true">
+        <div>
+          {Array.from({ length: 6 }).map((_, n) => (
+            <span key={n}>
+              vamos conversar <i>✦</i>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="contact__card wrap" data-reveal>
         <h2 id="contato-title">
           Vamos <em>conversar?</em>
         </h2>
@@ -571,23 +636,49 @@ function Contact() {
           </a>
         </div>
       </div>
-      <footer className="footer">© 2026 Isabelly Swiecik · Feito com carinho em São Paulo</footer>
+      <footer className="footer wrap">© 2026 Isabelly Swiecik · Feito com carinho em São Paulo</footer>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ */
 function CursorGlow() {
-  const ref = useRef(null);
+  const glow = useRef(null);
+  const dot = useRef(null);
+  const ring = useRef(null);
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return undefined;
+    document.documentElement.classList.add('has-cursor');
+    let x = 0, y = 0, rx = 0, ry = 0, raf = 0;
     const move = (e) => {
-      if (ref.current) ref.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      x = e.clientX;
+      y = e.clientY;
+      if (dot.current) dot.current.style.transform = `translate(${x}px, ${y}px)`;
+      if (glow.current) glow.current.style.transform = `translate(${x}px, ${y}px)`;
+      const hot = e.target.closest && e.target.closest('a, button');
+      ring.current && ring.current.classList.toggle('is-hot', !!hot);
+    };
+    const loop = () => {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      if (ring.current) ring.current.style.transform = `translate(${rx}px, ${ry}px)`;
+      raf = requestAnimationFrame(loop);
     };
     window.addEventListener('pointermove', move, { passive: true });
-    return () => window.removeEventListener('pointermove', move);
+    raf = requestAnimationFrame(loop);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      cancelAnimationFrame(raf);
+      document.documentElement.classList.remove('has-cursor');
+    };
   }, []);
-  return <div className="glow" ref={ref} aria-hidden="true" />;
+  return (
+    <>
+      <div className="glow" ref={glow} aria-hidden="true" />
+      <div className="cursor-ring" ref={ring} aria-hidden="true" />
+      <div className="cursor-dot" ref={dot} aria-hidden="true" />
+    </>
+  );
 }
 
 function FloatingWhats() {
