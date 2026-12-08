@@ -38,7 +38,7 @@ def entry(heading, sub, items=None):
     return KeepTogether(block)
 
 
-CONTACT = ('São Paulo, SP{br} · +55 11 95891-2670 · swiecik01@gmail.com · '
+CONTACT = ('São Paulo, SP{br} · swiecik01@gmail.com · '
            'linkedin.com/in/isabellyswiecik · github.com/isabellyvss')
 
 DATA = {

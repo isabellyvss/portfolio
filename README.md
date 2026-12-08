@@ -2,7 +2,7 @@
 
 Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativa de scroll: as seções ficam paradas na tela enquanto o conteúdo vai abrindo.
 
-**[Ver o site no ar](https://isabellyswiecik.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com · [WhatsApp](https://wa.me/5511958912670)
+**[Ver o site no ar](https://isabellyswiecik.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/isabellyswiecik) · swiecik01@gmail.com
 
 ![Abertura do portfólio](./docs/abertura.png)
 
@@ -17,7 +17,7 @@ Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativ
 | Projetos | Uma tela fica parada e cada projeto abre passo a passo: o EDI separa os segmentos, o Muv monta o roteiro dia a dia e o sessão. escolhe a sugestão. |
 | Formação | Estudos, certificações e idiomas com barras que se preenchem. |
 | Processo | A linha do tempo se desenha e cada passo acende. |
-| Contato | O card cresce na tela, com WhatsApp, e-mail e botão de copiar. Um botão do WhatsApp flutua depois da abertura. |
+| Contato | O card cresce na tela, com e-mail, botão de copiar, currículos, LinkedIn e GitHub. |
 
 | EDI Inspector abrindo | sessão. abrindo |
 |---|---|
