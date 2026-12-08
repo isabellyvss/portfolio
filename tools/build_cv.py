@@ -38,7 +38,7 @@ def entry(heading, sub, items=None):
     return KeepTogether(block)
 
 
-CONTACT = ('São Paulo, SP{br} · swiecik01@gmail.com · '
+CONTACT = ('São Paulo, SP{br} · swiecik01@gmail.com · {pf}: isabellyswiecik.vercel.app<br/>'
            'linkedin.com/in/isabellyswiecik · github.com/isabellyvss')
 
 DATA = {
@@ -46,7 +46,7 @@ DATA = {
         'file': 'curriculo-isabelly-swiecik.pdf',
         'page': A4,
         'title': 'Analista de Implementação de Projetos | Integrações B2B e EDI | UX/UI',
-        'contact': CONTACT.format(br=''),
+        'contact': CONTACT.format(br='', pf='Portfólio'),
         'summary_h': 'Resumo profissional',
         'summary': ('Analista de Implementação de Projetos com mais de 3 anos de experiência em integrações B2B e EDI '
                     '(EDIFACT, ANSI X12 e RND/ANFAVEA) no setor automotivo. Trajetória construída no suporte técnico, '
@@ -101,7 +101,7 @@ DATA = {
         'file': 'resume-isabelly-swiecik.pdf',
         'page': letter,
         'title': 'Implementation Analyst | B2B and EDI Integrations | UX/UI',
-        'contact': CONTACT.replace('São Paulo, SP{br}', 'São Paulo, Brazil'),
+        'contact': CONTACT.format(br='', pf='Portfolio').replace('São Paulo, SP', 'São Paulo, Brazil'),
         'summary_h': 'Summary',
         'summary': ('Implementation Analyst with 3+ years of experience in B2B and EDI integrations (EDIFACT, ANSI X12, '
                     'RND/ANFAVEA) in the automotive industry. Grew from technical support into implementation, delivering '

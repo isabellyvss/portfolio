@@ -156,6 +156,20 @@ const TICKETS = [
   ['#1046', 'Dúvida sobre etiqueta de embarque'],
 ];
 
+/* Aviso fixo nas seções que andam com a rolagem: mostra que tem mais e quanto falta */
+function ScrollHint({ p, label }) {
+  const done = p > 0.97;
+  return (
+    <div className={`scrollhint ${done ? 'is-done' : ''}`} aria-hidden="true">
+      <span className="scrollhint__label">{label}</span>
+      <i className="scrollhint__bar">
+        <b />
+      </i>
+      <span className="scrollhint__arrow">↓</span>
+    </div>
+  );
+}
+
 function Manifesto() {
   const words = MANIFESTO.split(' ');
   const [ref, p] = useScrollProgress(words.length * 2);
@@ -188,6 +202,7 @@ function Manifesto() {
             </div>
           ))}
         </div>
+        <ScrollHint p={p} label="Role para continuar" />
       </div>
     </section>
   );
@@ -387,6 +402,7 @@ function Projects() {
             })()}
           </div>
         </div>
+        <ScrollHint p={p} label={`Projeto ${current + 1} de ${PROJECTS.length} · role para ver mais`} />
       </div>
     </section>
   );
@@ -584,6 +600,7 @@ function Process() {
             </li>
           ))}
         </ol>
+        <ScrollHint p={p} label="Role para ver as etapas" />
       </div>
     </section>
   );
