@@ -509,8 +509,14 @@ const JOBS = [
   {
     role: tx('Analista de Suporte Trainee', 'Support Analyst Trainee'),
     org: 'Sintel S.A.',
-    period: tx('ago/2023 – set/2024', 'Aug 2023 – Sep 2024'),
-    items: [tx('Atendimento a parceiros, análise de mensagens EDI e apoio às integrações com ERPs.', 'Partner support, EDI message analysis and help with ERP integrations.')],
+    period: tx('mar/2024 – set/2024', 'Mar 2024 – Sep 2024'),
+    items: [tx('Mapas de tradução de dados EDI e correções de falhas de transmissão em teste e produção.', 'EDI data translation maps and fixes for transmission failures in test and production.')],
+  },
+  {
+    role: tx('Estagiária de Suporte (EDI)', 'Support Intern (EDI)'),
+    org: 'Sintel S.A.',
+    period: tx('ago/2023 – mar/2024', 'Aug 2023 – Mar 2024'),
+    items: [tx('Atendimento a parceiros no help desk de Customer Success e primeiros passos com os padrões EDI do setor automotivo.', 'Partner support on the Customer Success help desk and a first grounding in automotive EDI standards.')],
   },
 ];
 

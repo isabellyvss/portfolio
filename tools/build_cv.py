@@ -66,7 +66,7 @@ DATA = {
                 'Monitorei integrações EDI e fluxos de dados B2B com Nagios.',
                 'Reduzi o tempo de onboarding de novos parceiros de cerca de 1 mês para cerca de 2 semanas.',
             ]),
-            ('Analista de Suporte Trainee', 'Sintel S.A. · São Paulo, SP · ago/2023 – set/2024', []),
+            ('Analista de Suporte Trainee e Estagiária (EDI)', 'Sintel S.A. · São Paulo, SP · ago/2023 – set/2024 (estágio até mar/2024)', []),
         ],
         'proj_h': 'Projetos',
         'projects': [
@@ -120,7 +120,7 @@ DATA = {
                 'Monitored EDI integrations and B2B data flows using Nagios.',
                 'Cut new trading partner onboarding time from about one month to about two weeks.',
             ]),
-            ('Technical Support Analyst Trainee', 'Sintel S.A. · São Paulo, Brazil · Aug 2023 – Sep 2024', []),
+            ('Technical Support Trainee and Intern (EDI)', 'Sintel S.A. · São Paulo, Brazil · Aug 2023 – Sep 2024 (internship until Mar 2024)', []),
         ],
         'proj_h': 'Projects',
         'projects': [
