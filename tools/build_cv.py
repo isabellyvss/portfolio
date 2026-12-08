@@ -48,7 +48,7 @@ DATA = {
         'title': 'Analista de Implementação de Projetos | Integrações B2B e EDI | UX/UI',
         'contact': CONTACT.format(br=''),
         'summary_h': 'Resumo profissional',
-        'summary': ('Analista de Implementação de Projetos com 3 anos de experiência em integrações B2B e EDI '
+        'summary': ('Analista de Implementação de Projetos com mais de 3 anos de experiência em integrações B2B e EDI '
                     '(EDIFACT, ANSI X12 e RND/ANFAVEA) no setor automotivo. Trajetória construída no suporte técnico, '
                     'com atuação em projetos para clientes nos Estados Unidos, no México e na China. Experiência com '
                     'monitoramento de fluxos, especificações técnicas, documentação e hypercare, além de front-end em '
@@ -103,7 +103,7 @@ DATA = {
         'title': 'Implementation Analyst | B2B and EDI Integrations | UX/UI',
         'contact': CONTACT.replace('São Paulo, SP{br}', 'São Paulo, Brazil'),
         'summary_h': 'Summary',
-        'summary': ('Implementation Analyst with 3 years of experience in B2B and EDI integrations (EDIFACT, ANSI X12, '
+        'summary': ('Implementation Analyst with 3+ years of experience in B2B and EDI integrations (EDIFACT, ANSI X12, '
                     'RND/ANFAVEA) in the automotive industry. Grew from technical support into implementation, delivering '
                     'projects for clients in the United States, Mexico and China. Skilled in data-flow monitoring, technical '
                     'specifications, documentation and hypercare, plus React front-end and UX/UI design.'),
@@ -160,7 +160,7 @@ UX = {
     'pt': {
         'file': 'curriculo-ux-isabelly-swiecik.pdf',
         'title': 'UX/UI Designer e Desenvolvedora Front-end | Experiência em sistemas B2B',
-        'summary': ('Designer de interfaces e desenvolvedora front-end com 3 anos de experiência em sistemas B2B e '
+        'summary': ('Designer de interfaces e desenvolvedora front-end com mais de 3 anos de experiência em sistemas B2B e '
                     'integrações EDI no setor automotivo. Vivência direta com usuários no suporte técnico, onde entendi '
                     'onde as telas confundem e como os processos realmente funcionam. Desenho e construo interfaces em '
                     'React para tornar sistemas complexos claros, com foco em usabilidade e acessibilidade.'),
@@ -181,7 +181,7 @@ UX = {
     'en': {
         'file': 'resume-ux-isabelly-swiecik.pdf',
         'title': 'UX/UI Designer and Front-end Developer | B2B Systems Background',
-        'summary': ('UX/UI designer and front-end developer with 3 years of experience in B2B systems and EDI integrations '
+        'summary': ('UX/UI designer and front-end developer with 3+ years of experience in B2B systems and EDI integrations '
                     'in the automotive industry. Hands-on user contact in technical support taught me where interfaces '
                     'confuse people and how processes really work. I design and build React interfaces that make complex '
                     'systems clear, with a focus on usability and accessibility.'),

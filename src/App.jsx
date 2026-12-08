@@ -61,7 +61,7 @@ function Hero() {
             Implementação de Projetos <i>·</i> Integrações B2B e EDI <i>·</i> UX/UI
           </p>
           <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
-            3 anos no setor automotivo entre suporte técnico, integrações EDI e implementação de projetos, com clientes no
+            Mais de 3 anos no setor automotivo entre suporte técnico, integrações EDI e implementação de projetos, com clientes no
             Brasil, nos EUA, no México e na China. Também desenho interfaces e desenvolvo front-end, sempre pensando em
             quem vai usar o sistema.
           </p>
@@ -92,7 +92,7 @@ function Hero() {
               <textPath href="#circulo">implementação ✦ edi ✦ ux/ui ✦ implementação ✦ edi ✦ ux/ui ✦</textPath>
             </text>
           </svg>
-          <span className="sticker sticker--a">3 anos em B2B e EDI</span>
+          <span className="sticker sticker--a">+3 anos em B2B e EDI</span>
           <span className="sticker sticker--b">Inglês C1</span>
         </div>
       </div>
@@ -452,7 +452,7 @@ function Experience() {
         ))}
       </ol>
       <div className="exp__stats">
-        <Stat value={3} suffix=" anos" label="em sistemas B2B, EDI e integrações" />
+        <Stat value={3} prefix="+" suffix=" anos" label="em sistemas B2B, EDI e integrações" />
         <Stat value={30} prefix="até " label="chamados atendidos por dia no suporte" />
         <Stat value={50} prefix="~" suffix="%" label="menos tempo no onboarding de parceiros" />
         <Stat value={4} suffix=" países" label="Brasil, EUA, México e China" />
