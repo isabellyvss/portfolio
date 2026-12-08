@@ -800,3 +800,12 @@ body::after {
 .lang:hover { border-color: var(--accent); background: rgba(185, 167, 255, 0.08); }
 .lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 html[lang='en'] .photo__ring { letter-spacing: 0.12em; }
+
+/* a linha da trajetória não passa do fim da lista */
+.exp__line { transform: scaleY(min(1, calc(var(--p, 0) * 1.6))); }
+
+/* celular: usa a altura visível de verdade (sem a barra do navegador), para nada ficar escondido embaixo */
+@supports (height: 100svh) {
+  .sticky, .projects__sticky, .process__sticky, .manifesto__sticky { height: 100svh; }
+  .hero { min-height: 100svh; }
+}
