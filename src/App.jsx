@@ -719,8 +719,8 @@ function Contact() {
         </h2>
         <p>
           {tx(
-            'Para oportunidades em implementação de projetos, integrações B2B e EDI, suporte técnico ou UX/UI, estes são os melhores canais.',
-            'For opportunities in project implementation, B2B and EDI integrations, technical support or UX/UI, these are the best ways to reach me.'
+            'Implementação de projetos, integrações B2B e EDI, front-end e UX/UI. Estes são os melhores canais para falar comigo.',
+            'Project implementation, B2B and EDI integrations, front-end and UX/UI. These are the best ways to reach me.'
           )}
         </p>
         <div className="contact__actions">
