@@ -76,3 +76,7 @@ python tools/build_cv.py public
 - **Foto:** troque `public/isabelly.jpg`.
 - **Cores e fontes:** começo do `src/styles.css` (variáveis em `:root`).
 - **Velocidade dos efeitos:** a altura de cada seção no CSS (`.manifesto`, `.projects`, `.process`). Quanto mais alta, mais devagar.
+
+## Idiomas
+
+O site tem versão em português e em inglês. O endereço `/en` abre direto em inglês (bom para mandar a recrutadores de fora). Sem isso, o site usa a última escolha da pessoa ou o idioma do navegador. O botão EN/PT no menu troca de idioma. Os textos ficam no `src/App.jsx`, cada um com as duas versões em `tx('português', 'english')`.

@@ -790,3 +790,13 @@ body::after {
   .process { height: 190vh; }
   .scrollhint { font-size: 12px; padding: 7px 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+
+/* =================== troca de idioma =================== */
+.lang {
+  font: 600 13px/1 var(--body); letter-spacing: 0.04em; color: var(--text);
+  padding: 9px 12px; border-radius: 999px; background: transparent;
+  border: 1px solid #3a427a; cursor: pointer; transition: border-color 0.25s, background 0.25s;
+}
+.lang:hover { border-color: var(--accent); background: rgba(185, 167, 255, 0.08); }
+.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+html[lang='en'] .photo__ring { letter-spacing: 0.12em; }
