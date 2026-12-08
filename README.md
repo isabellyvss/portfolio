@@ -17,7 +17,7 @@ Implementação de projetos, integrações B2B e EDI, e UX/UI. Site com narrativ
 | Projetos | Uma tela fica parada e cada projeto abre passo a passo: o EDI separa os segmentos, o Muv monta o roteiro dia a dia e o sessão. escolhe a sugestão. |
 | Formação | Estudos, certificações e idiomas com barras que se preenchem. |
 | Processo | A linha do tempo se desenha e cada passo acende. |
-| Contato | O card cresce na tela, com e-mail, botão de copiar, currículos, LinkedIn e GitHub. |
+| Contato | O card cresce na tela, com e-mail, currículos, LinkedIn e GitHub. |
 
 | EDI Inspector abrindo | sessão. abrindo |
 |---|---|

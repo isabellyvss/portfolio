@@ -593,17 +593,6 @@ function Process() {
 /* Contato                                                             */
 /* ------------------------------------------------------------------ */
 function Contact() {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch {
-      /* sem permissão: o link de e-mail continua funcionando */
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
-
   return (
     <section className="contact" id="contato" aria-labelledby="contato-title">
       <div className="contact__marquee" aria-hidden="true">
@@ -625,9 +614,6 @@ function Contact() {
           <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
             {EMAIL}
           </a>
-          <button type="button" className="btn btn--ghost" onClick={copy} aria-live="polite">
-            {copied ? 'Copiado!' : 'Copiar e-mail'}
-          </button>
           <a className="btn btn--ghost" href="/curriculo-isabelly-swiecik.pdf" download>
             <DownloadIcon /> Currículo (PT)
           </a>
