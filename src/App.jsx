@@ -155,8 +155,8 @@ function DownloadIcon() {
 /* Faixa infinita                                                       */
 /* ------------------------------------------------------------------ */
 const SKILLS = EN
-  ? ['Project implementation', 'EDI · EDIFACT · X12 · RND', 'B2B support', 'ERPs and SAP', 'Nagios', 'SQL', 'Java', 'REST APIs', 'Figma', 'UX/UI', 'React']
-  : ['Implementação de projetos', 'EDI · EDIFACT · X12 · RND', 'Suporte B2B', 'ERPs e SAP', 'Nagios', 'SQL', 'Java', 'APIs REST', 'Figma', 'UX/UI', 'React'];
+  ? ['React', 'JavaScript', 'TypeScript', 'HTML and CSS', 'Figma', 'UX/UI', 'Java', 'SQL', 'Git', 'Side projects']
+  : ['React', 'JavaScript', 'TypeScript', 'HTML e CSS', 'Figma', 'UX/UI', 'Java', 'SQL', 'Git', 'Projetos pessoais'];
 
 function Marquee() {
   const row = [...SKILLS, ...SKILLS];
@@ -184,8 +184,8 @@ function Marquee() {
 /* Manifesto: as palavras acendem conforme você rola                    */
 /* ------------------------------------------------------------------ */
 const MANIFESTO = tx(
-  'Comecei no suporte técnico, atendendo até 30 chamados por dia. Aprendi a entender o problema do cliente antes de resolver. Hoje levo isso para cada implementação, cada integração e cada tela que desenho.',
-  "I started in technical support, handling up to 30 tickets a day. I learned to understand the client's problem before solving it. Today I bring that to every implementation, every integration and every screen I design."
+  'Oi, eu sou a Isabelly. Gosto de desenhar telas e de entender como as coisas funcionam por trás delas. Aqui eu guardo o que vou estudando e construindo no meu tempo livre, do rascunho no Figma até o código.',
+  "Hi, I'm Isabelly. I like designing screens and understanding how things work behind them. This is where I keep what I study and build in my free time, from the first Figma sketch to the code."
 );
 
 const TICKETS = [
@@ -214,10 +214,8 @@ function Manifesto() {
   const words = MANIFESTO.split(' ');
   const [ref, p] = useScrollProgress(words.length * 2);
   const lit = Math.round(p * words.length * 1.15);
-  const solved = Math.min(TICKETS.length, Math.floor(p * (TICKETS.length + 1.2)));
-  const count = Math.min(30, Math.round(p * 34));
   return (
-    <section className="manifesto" id="manifesto" ref={ref} aria-label={tx('Resumo', 'Summary')}>
+    <section className="manifesto" id="manifesto" ref={ref} aria-label={tx('Sobre mim', 'About me')}>
       <div className="sticky manifesto__sticky wrap">
         <p className="manifesto__text">
           {words.map((w, n) => (
@@ -226,22 +224,6 @@ function Manifesto() {
             </span>
           ))}
         </p>
-        <div className="tickets" aria-hidden="true">
-          <div className="tickets__head">
-            <span>{tx('Chamados de hoje', "Today's tickets")}</span>
-            <strong>
-              {count}
-              <small>/30</small>
-            </strong>
-          </div>
-          {TICKETS.map(([id, t], n) => (
-            <div key={id} className={`ticket ${n < solved ? 'is-done' : ''}`} style={{ '--i': n }}>
-              <span className="ticket__id">{id}</span>
-              <span className="ticket__title">{t}</span>
-              <span className="ticket__status">{n < solved ? tx('Resolvido', 'Solved') : tx('Aberto', 'Open')}</span>
-            </div>
-          ))}
-        </div>
         <ScrollHint p={p} label={tx('Role para continuar', 'Keep scrolling')} />
       </div>
     </section>
@@ -475,43 +457,25 @@ const JOBS = [
     role: tx('Analista de Implementação de Projetos', 'Project Implementation Analyst'),
     org: 'Sintel S.A.',
     period: tx('set/2026 – atual', 'Sep 2026 – present'),
-    items: EN
-      ? [
-          'B2B integration implementation in the automotive industry, from specification to post go-live follow-up.',
-          'Technical documentation and implementation guides.',
-        ]
-      : [
-          'Implementação de integrações B2B no setor automotivo, da especificação ao acompanhamento pós go-live.',
-          'Documentação técnica e guias de implementação.',
-        ],
+    items: [tx('Implementação de integrações B2B no setor automotivo.', 'B2B integration implementation in the automotive industry.')],
   },
   {
     role: tx('Analista de Suporte Júnior', 'Junior Support Analyst'),
     org: 'Sintel S.A.',
     period: tx('set/2024 – set/2026', 'Sep 2024 – Sep 2026'),
-    items: EN
-      ? [
-          'B2B technical support, averaging 20 to 30 tickets a day in Portuguese, English and Spanish.',
-          'Monitored EDI integrations and B2B data flows with Nagios.',
-          'Cut new partner onboarding from about 1 month to about 2 weeks.',
-        ]
-      : [
-          'Suporte técnico B2B com média de 20 a 30 chamados por dia, em português, inglês e espanhol.',
-          'Monitoramento de integrações EDI e fluxos de dados B2B com Nagios.',
-          'Reduzi o onboarding de novos parceiros de cerca de 1 mês para cerca de 2 semanas.',
-        ],
+    items: [tx('Suporte técnico B2B e monitoramento de integrações EDI.', 'B2B technical support and EDI integration monitoring.')],
   },
   {
     role: tx('Analista de Suporte Trainee', 'Support Analyst Trainee'),
     org: 'Sintel S.A.',
     period: tx('mar/2024 – set/2024', 'Mar 2024 – Sep 2024'),
-    items: [tx('Mapas de tradução de dados EDI e correções de falhas de transmissão em teste e produção.', 'EDI data translation maps and fixes for transmission failures in test and production.')],
+    items: [tx('Mapas de tradução de dados EDI.', 'EDI data translation maps.')],
   },
   {
     role: tx('Estagiária de Suporte (EDI)', 'Support Intern (EDI)'),
     org: 'Sintel S.A.',
     period: tx('ago/2023 – mar/2024', 'Aug 2023 – Mar 2024'),
-    items: [tx('Atendimento a parceiros no help desk de Customer Success e primeiros passos com os padrões EDI do setor automotivo.', 'Partner support on the Customer Success help desk and a first grounding in automotive EDI standards.')],
+    items: [tx('Primeiro contato com EDI e com o setor automotivo.', 'First steps with EDI and the automotive industry.')],
   },
 ];
 
@@ -542,12 +506,6 @@ function Experience() {
           </li>
         ))}
       </ol>
-      <div className="exp__stats">
-        <Stat value={3} prefix="+" suffix={tx(' anos', ' years')} label={tx('em sistemas B2B, EDI e integrações', 'in B2B systems, EDI and integrations')} />
-        <Stat value={30} prefix={tx('até ', 'up to ')} label={tx('chamados atendidos por dia no suporte', 'support tickets handled per day')} />
-        <Stat value={50} prefix="~" suffix="%" label={tx('menos tempo no onboarding de parceiros', 'less time onboarding partners')} />
-        <Stat value={3} suffix={tx(' idiomas', ' languages')} label={tx('português, inglês e espanhol', 'Portuguese, English and Spanish')} />
-      </div>
     </section>
   );
 }
@@ -702,7 +660,7 @@ function Contact() {
         <div>
           {Array.from({ length: 6 }).map((_, n) => (
             <span key={n}>
-              {tx('implementação', 'implementation')} <i>✦</i> edi <i>✦</i> ux/ui <i>✦</i>
+              front-end <i>✦</i> ux/ui <i>✦</i> {tx('estudos', 'studies')} <i>✦</i>
             </span>
           ))}
         </div>
@@ -909,7 +867,6 @@ export default function App() {
         <Projects />
         <Experience />
         <Education />
-        <Process />
         <Contact />
       </main>
     </>
