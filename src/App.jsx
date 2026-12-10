@@ -65,7 +65,6 @@ function Hero() {
         </a>
         <div className="nav__links">
           <a href="#cases">{tx('Projetos', 'Projects')}</a>
-          <a href="#experiencia">{tx('Trajetória', 'Background')}</a>
           <a href="#formacao">{tx('Formação', 'Education')}</a>
           <button type="button" className="lang" onClick={switchLang} lang={EN ? 'pt-BR' : 'en'} aria-label={tx('Read in English', 'Ler em português')}>
             {tx('EN', 'PT')}
@@ -849,7 +848,6 @@ export default function App() {
         <Marquee />
         <Manifesto />
         <Projects />
-        <Experience />
         <Education />
         <Contact />
       </main>
