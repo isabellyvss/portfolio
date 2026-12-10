@@ -64,13 +64,13 @@ function Hero() {
           isabelly<span>.</span>
         </a>
         <div className="nav__links">
-          <a href="#experiencia">{tx('Experiência', 'Experience')}</a>
           <a href="#cases">{tx('Projetos', 'Projects')}</a>
+          <a href="#experiencia">{tx('Trajetória', 'Background')}</a>
           <a href="#formacao">{tx('Formação', 'Education')}</a>
           <button type="button" className="lang" onClick={switchLang} lang={EN ? 'pt-BR' : 'en'} aria-label={tx('Read in English', 'Ler em português')}>
             {tx('EN', 'PT')}
           </button>
-          <a href="#contato" className="nav__cta">{tx('Contato', 'Contact')}</a>
+          <a href="#contato" className="nav__cta">{tx('Links', 'Links')}</a>
         </div>
       </nav>
 
@@ -96,23 +96,20 @@ function Hero() {
             </span>
           </h1>
           <p className="hero__role hero__in" style={{ '--d': '300ms' }}>
-            {tx('Implementação de Projetos', 'Project Implementation')} <i>·</i> {tx('Integrações B2B e EDI', 'B2B and EDI Integrations')} <i>·</i> UX/UI
+            Front-end <i>·</i> UX/UI <i>·</i> {tx('Integrações', 'Integrations')}
           </p>
           <p className="hero__sub hero__in" style={{ '--d': '450ms' }}>
             {tx(
-              'Mais de 3 anos no setor automotivo entre suporte técnico, integrações EDI e implementação de projetos, com clientes no Brasil, nos EUA, no México e na China. Também desenho interfaces e desenvolvo front-end, sempre pensando em quem vai usar o sistema.',
-              'Over 3 years in the automotive industry across technical support, EDI integrations and project implementation, with clients in Brazil, the US, Mexico and China. I also design interfaces and build front-ends, always thinking about the people who will use the system.'
+              'Este é o meu espaço de estudos e projetos pessoais de front-end e UX/UI. Trabalho com sistemas e integrações no setor automotivo e uso esse dia a dia como inspiração para criar interfaces pensando em quem usa.',
+              'This is where I keep my front-end and UX/UI studies and side projects. I work with systems and integrations in the automotive industry, and that day-to-day inspires the interfaces I build, always thinking about the people who use them.'
             )}
           </p>
           <div className="hero__cta hero__in" style={{ '--d': '600ms' }}>
-            <a className="btn btn--primary" href="#experiencia">
-              {tx('Ver experiência', 'See experience')}
+            <a className="btn btn--primary" href="#cases">
+              {tx('Ver projetos', 'See projects')}
             </a>
-            <a className="btn btn--ghost" href={EN ? CV_EN : CV_PT} download>
-              <DownloadIcon /> {tx('Currículo', 'Resume')}
-            </a>
-            <a className="btn btn--ghost" href={EN ? CV_PT : CV_EN} download>
-              <DownloadIcon /> {tx('Resume (EN)', 'Currículo (PT)')}
+            <a className="btn btn--ghost" href="https://github.com/isabellyvss">
+              GitHub
             </a>
           </div>
         </div>
@@ -131,7 +128,7 @@ function Hero() {
               <textPath href="#circulo">{tx('implementação ✦ edi ✦ ux/ui ✦ implementação ✦ edi ✦ ux/ui ✦', 'implementation ✦ edi ✦ ux/ui ✦ implementation ✦ edi ✦ ux/ui ✦')}</textPath>
             </text>
           </svg>
-          <span className="sticker sticker--a">{tx('+3 anos em B2B e EDI', '3+ years in B2B and EDI')}</span>
+          <span className="sticker sticker--a">{tx('React · Figma', 'React · Figma')}</span>
           <span className="sticker sticker--b">{tx('Inglês C1', 'English C1')}</span>
         </div>
       </div>
@@ -480,14 +477,12 @@ const JOBS = [
     period: tx('set/2026 – atual', 'Sep 2026 – present'),
     items: EN
       ? [
-          'Lead B2B integration implementation projects for automotive clients.',
-          'Delivered an implementation for a US client; currently on a project for China, and have also worked with Mexico.',
-          'Write EDI specifications and implementation manuals for clients and for the team.',
+          'B2B integration implementation in the automotive industry, from specification to post go-live follow-up.',
+          'Technical documentation and implementation guides.',
         ]
       : [
-          'Conduzo projetos de implementação de integrações B2B para clientes do setor automotivo.',
-          'Entreguei a implementação de um cliente nos EUA; hoje atuo em um projeto para a China e já atendi o México.',
-          'Escrevo especificações EDI e manuais de implementação para clientes e para o time.',
+          'Implementação de integrações B2B no setor automotivo, da especificação ao acompanhamento pós go-live.',
+          'Documentação técnica e guias de implementação.',
         ],
   },
   {
@@ -526,7 +521,7 @@ function Experience() {
     <section className="exp wrap" id="experiencia" aria-labelledby="exp-title" ref={ref}>
       <div className="exp__head" data-reveal>
         <p className="eyebrow">{tx('Experiência', 'Experience')}</p>
-        <h2 id="exp-title"><Words>{tx('Trajetória profissional', 'Career path')}</Words></h2>
+        <h2 id="exp-title"><Words>{tx('Minha trajetória', 'My background')}</Words></h2>
       </div>
       <ol className="exp__list">
         <span className="exp__line" aria-hidden="true" />
@@ -551,7 +546,7 @@ function Experience() {
         <Stat value={3} prefix="+" suffix={tx(' anos', ' years')} label={tx('em sistemas B2B, EDI e integrações', 'in B2B systems, EDI and integrations')} />
         <Stat value={30} prefix={tx('até ', 'up to ')} label={tx('chamados atendidos por dia no suporte', 'support tickets handled per day')} />
         <Stat value={50} prefix="~" suffix="%" label={tx('menos tempo no onboarding de parceiros', 'less time onboarding partners')} />
-        <Stat value={4} suffix={tx(' países', ' countries')} label={tx('Brasil, EUA, México e China', 'Brazil, US, Mexico and China')} />
+        <Stat value={3} suffix={tx(' idiomas', ' languages')} label={tx('português, inglês e espanhol', 'Portuguese, English and Spanish')} />
       </div>
     </section>
   );
@@ -713,25 +708,19 @@ function Contact() {
         </div>
       </div>
       <div className="contact__card wrap" data-reveal>
-        <p className="eyebrow">{tx('Contato', 'Contact')}</p>
+        <p className="eyebrow">{tx('Links', 'Links')}</p>
         <h2 id="contato-title">
           Isabelly <em>Swiecik</em>
         </h2>
         <p>
           {tx(
-            'Implementação de projetos, integrações B2B e EDI, front-end e UX/UI. Estes são os melhores canais para falar comigo.',
-            'Project implementation, B2B and EDI integrations, front-end and UX/UI. These are the best ways to reach me.'
+            'Gosto de trocar ideia sobre front-end, UX/UI e integrações. Os projetos estão no GitHub.',
+            'I enjoy talking about front-end, UX/UI and integrations. My projects are on GitHub.'
           )}
         </p>
         <div className="contact__actions">
           <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
             {EMAIL}
-          </a>
-          <a className="btn btn--ghost" href={EN ? CV_EN : CV_PT} download>
-            <DownloadIcon /> {tx('Currículo (PT)', 'Resume (EN)')}
-          </a>
-          <a className="btn btn--ghost" href={EN ? CV_PT : CV_EN} download>
-            <DownloadIcon /> {tx('Resume (EN)', 'Currículo (PT)')}
           </a>
           <a className="btn btn--ghost" href="https://www.linkedin.com/in/isabellyswiecik">
             LinkedIn
@@ -917,8 +906,8 @@ export default function App() {
       <main>
         <Marquee />
         <Manifesto />
-        <Experience />
         <Projects />
+        <Experience />
         <Education />
         <Process />
         <Contact />
