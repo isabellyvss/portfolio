@@ -125,7 +125,7 @@ function Hero() {
               <path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
             </defs>
             <text>
-              <textPath href="#circulo">{tx('implementação ✦ edi ✦ ux/ui ✦ implementação ✦ edi ✦ ux/ui ✦', 'implementation ✦ edi ✦ ux/ui ✦ implementation ✦ edi ✦ ux/ui ✦')}</textPath>
+              <textPath href="#circulo">{tx('front-end ✦ ux/ui ✦ estudos ✦ front-end ✦ ux/ui ✦ estudos ✦', 'front-end ✦ ux/ui ✦ studies ✦ front-end ✦ ux/ui ✦ studies ✦')}</textPath>
             </text>
           </svg>
           <span className="sticker sticker--a">{tx('React · Figma', 'React · Figma')}</span>
@@ -234,22 +234,6 @@ function Manifesto() {
 /* Projetos: cada case abre passo a passo conforme você rola            */
 /* ------------------------------------------------------------------ */
 const PROJECTS = [
-  {
-    id: 'edi',
-    kind: tx('Ferramenta B2B', 'B2B tool'),
-    title: 'EDI Inspector',
-    text: tx(
-      'Mensagens EDI chegam como um bloco de texto que só especialistas leem. A ferramenta separa, explica, valida e converte para JSON.',
-      'EDI messages arrive as a block of text only specialists can read. The tool splits it up, explains it, validates it and converts it to JSON.'
-    ),
-    stack: 'React · EDIFACT · X12 · RND',
-    live: 'https://edinspector.vercel.app',
-    code: 'https://github.com/isabellyvss/edi-inspector',
-    color: '#B9A7FF',
-    steps: EN
-      ? ['Header identified', 'Document read', 'Date translated', 'Message validated']
-      : ['Cabeçalho identificado', 'Documento lido', 'Data traduzida', 'Mensagem validada'],
-  },
   {
     id: 'muv',
     kind: tx('App de viagem', 'Travel app'),
