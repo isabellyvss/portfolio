@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { useCountUp, usePageProgress, useReveal, useScrollProgress } from './hooks.js';
+import { usePageProgress, useReveal, useScrollProgress } from './hooks.js';
 
 const EMAIL = 'swiecik01@gmail.com';
 
@@ -35,9 +35,6 @@ function switchLang() {
   }
   window.location.href = next === 'en' ? '/en' : '/?lang=pt';
 }
-
-const CV_PT = '/curriculo-isabelly-swiecik.pdf';
-const CV_EN = '/resume-isabelly-swiecik.pdf';
 
 // Título que sobe palavra por palavra quando aparece na tela.
 function Words({ children }) {
@@ -139,16 +136,6 @@ function Hero() {
   );
 }
 
-function DownloadIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 21h14" />
-    </svg>
-  );
-}
-
 
 /* ------------------------------------------------------------------ */
 /* Faixa infinita                                                       */
@@ -186,14 +173,6 @@ const MANIFESTO = tx(
   'Oi, eu sou a Isabelly. Gosto de desenhar telas e de entender como as coisas funcionam por trás delas. Aqui eu guardo o que vou estudando e construindo no meu tempo livre, do rascunho no Figma até o código.',
   "Hi, I'm Isabelly. I like designing screens and understanding how things work behind them. This is where I keep what I study and build in my free time, from the first Figma sketch to the code."
 );
-
-const TICKETS = [
-  ['#1042', tx('Parceiro sem receber DESADV', 'Partner not receiving DESADV')],
-  ['#1043', tx('Erro de layout no RND 004', 'Layout error in RND 004')],
-  ['#1044', tx('Novo fornecedor para configurar', 'New supplier to set up')],
-  ['#1045', tx('Fluxo parado no monitoramento', 'Flow stuck in monitoring')],
-  ['#1046', tx('Dúvida sobre etiqueta de embarque', 'Question about a shipping label')],
-];
 
 /* Aviso fixo nas seções que andam com a rolagem: mostra que tem mais e quanto falta */
 function ScrollHint({ p, label }) {
@@ -265,38 +244,6 @@ const PROJECTS = [
 ];
 const TOTAL_STEPS = PROJECTS.reduce((n, p) => n + p.steps.length, 0);
 
-const SEGS = [
-  { tag: 'UNH', raw: "UNH+1+DESADV:D:96A:UN'", name: tx('Cabeçalho', 'Header'), desc: tx('Tipo DESADV: o aviso de embarque que o fornecedor manda antes do caminhão sair.', 'DESADV type: the dispatch advice the supplier sends before the truck leaves.'), color: '#B9A7FF' },
-  { tag: 'BGM', raw: "BGM+351+000123+9'", name: tx('Documento', 'Document'), desc: tx('Número 000123, enviado como original.', 'Number 000123, sent as an original.'), color: '#8FD3C1' },
-  { tag: 'DTM', raw: "DTM+137:20261207:102'", name: tx('Data', 'Date'), desc: tx('Emitido em 07/12/2026.', 'Issued on Dec 7, 2026.'), color: '#F3C98B' },
-  { tag: 'UNT', raw: "UNT+4+1'", name: tx('Fim', 'End'), desc: tx('4 segmentos, batendo com o que veio.', '4 segments, matching what arrived.'), color: '#FF9EC4' },
-];
-
-function EdiScreen({ k }) {
-  return (
-    <div className="screen-edi">
-      <div className="screen-edi__raw">
-        {SEGS.map((s, n) => (
-          <span key={s.tag} className={n === k ? 'is-on' : n < k ? 'is-past' : ''} style={{ '--c': s.color }}>
-            {s.raw}
-          </span>
-        ))}
-      </div>
-      {SEGS.map((s, n) => (
-        <div key={s.tag} className={`seg ${n <= k ? 'is-open' : ''} ${n === k ? 'is-current' : ''}`} style={{ '--c': s.color }}>
-          <div className="seg__head">
-            <b>{s.tag}</b> {s.name}
-          </div>
-          <div className="seg__body">
-            <p>{s.desc}</p>
-          </div>
-        </div>
-      ))}
-      <p className={`screen-ok ${k === 3 ? 'is-on' : ''}`}>{tx('✓ Mensagem válida · JSON gerado', '✓ Valid message · JSON generated')}</p>
-    </div>
-  );
-}
-
 const DAYS = EN
   ? [
       ['Alfama and viewpoints', 'São Jorge Castle in the morning, Alfama alleys in the afternoon.'],
@@ -363,7 +310,7 @@ function SessaoScreen({ k }) {
   );
 }
 
-const SCREENS = { edi: EdiScreen, muv: MuvScreen, sessao: SessaoScreen };
+const SCREENS = { muv: MuvScreen, sessao: SessaoScreen };
 
 function Projects() {
   const [ref, p] = useScrollProgress(TOTAL_STEPS * 6);
@@ -429,81 +376,6 @@ function Projects() {
         <ScrollHint p={p} label={tx(`Projeto ${current + 1} de ${PROJECTS.length} · role para ver mais`, `Project ${current + 1} of ${PROJECTS.length} · scroll for more`)} />
       </div>
     </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Sobre                                                               */
-/* ------------------------------------------------------------------ */
-const JOBS = [
-  {
-    role: tx('Analista de Implementação de Projetos', 'Project Implementation Analyst'),
-    org: 'Sintel S.A.',
-    period: tx('set/2026 – atual', 'Sep 2026 – present'),
-    items: [tx('Implementação de integrações B2B no setor automotivo.', 'B2B integration implementation in the automotive industry.')],
-  },
-  {
-    role: tx('Analista de Suporte Júnior', 'Junior Support Analyst'),
-    org: 'Sintel S.A.',
-    period: tx('set/2024 – set/2026', 'Sep 2024 – Sep 2026'),
-    items: [tx('Suporte técnico B2B e monitoramento de integrações EDI.', 'B2B technical support and EDI integration monitoring.')],
-  },
-  {
-    role: tx('Analista de Suporte Trainee', 'Support Analyst Trainee'),
-    org: 'Sintel S.A.',
-    period: tx('mar/2024 – set/2024', 'Mar 2024 – Sep 2024'),
-    items: [tx('Mapas de tradução de dados EDI.', 'EDI data translation maps.')],
-  },
-  {
-    role: tx('Estagiária de Suporte (EDI)', 'Support Intern (EDI)'),
-    org: 'Sintel S.A.',
-    period: tx('ago/2023 – mar/2024', 'Aug 2023 – Mar 2024'),
-    items: [tx('Primeiro contato com EDI e com o setor automotivo.', 'First steps with EDI and the automotive industry.')],
-  },
-];
-
-function Experience() {
-  const [ref] = useScrollProgress(100);
-  return (
-    <section className="exp wrap" id="experiencia" aria-labelledby="exp-title" ref={ref}>
-      <div className="exp__head" data-reveal>
-        <p className="eyebrow">{tx('Experiência', 'Experience')}</p>
-        <h2 id="exp-title"><Words>{tx('Minha trajetória', 'My background')}</Words></h2>
-      </div>
-      <ol className="exp__list">
-        <span className="exp__line" aria-hidden="true" />
-        {JOBS.map((j) => (
-          <li key={j.role} className="job" data-reveal>
-            <div className="job__meta">
-              <span className="job__period">{j.period}</span>
-              <span className="job__org">{j.org}</span>
-            </div>
-            <div className="job__body">
-              <h3>{j.role}</h3>
-              <ul>
-                {j.items.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function Stat({ value, suffix = '', label, prefix = '' }) {
-  const [ref, n] = useCountUp(value);
-  return (
-    <div className="stat" ref={ref} data-reveal>
-      <strong>
-        {prefix}
-        {n}
-        {suffix}
-      </strong>
-      <span>{label}</span>
-    </div>
   );
 }
 
@@ -581,53 +453,6 @@ function Education() {
             ))}
           </ul>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Processo: a linha desenha e os passos acendem                        */
-/* ------------------------------------------------------------------ */
-const STEPS = EN
-  ? [
-      ['Understand', 'I talk to the client and to the people who use the system to understand the process and where it gets stuck.'],
-      ['Specify', 'I turn the need into a clear spec: EDI messages, flows, screens and what each side needs.'],
-      ['Build', 'I set up integrations, test with the partner and, when the problem is in the interface, design and prototype the fix.'],
-      ['Follow through', 'I stay close through go-live and hypercare, monitor the flows and document everything for the team and the client.'],
-    ]
-  : [
-      ['Entender', 'Converso com o cliente e com quem usa o sistema para entender o processo e onde ele trava.'],
-      ['Especificar', 'Transformo a necessidade em especificação clara: mensagens EDI, fluxos, telas e o que cada parte precisa.'],
-      ['Construir', 'Configuro integrações, testo com o parceiro e, quando o problema é de interface, desenho e prototipo a solução.'],
-      ['Acompanhar', 'Fico junto no go-live e no hypercare, monitoro os fluxos e documento tudo para o time e para o cliente.'],
-    ];
-
-function Process() {
-  const [ref, p] = useScrollProgress(100);
-  const on = Math.min(STEPS.length, Math.floor(p * (STEPS.length + 0.6)));
-  return (
-    <section className="process" id="processo" ref={ref} aria-labelledby="processo-title">
-      <div className="sticky process__sticky wrap">
-        <div className="process__head">
-          <h2 id="processo-title">{tx('Como eu trabalho', 'How I work')}</h2>
-          <ul className="tools">
-            {['EDI', 'ERPs', 'Nagios', 'SQL', tx('APIs REST', 'REST APIs'), 'Figma', 'React'].map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
-        <ol className="process__line">
-          <span className="process__fill" aria-hidden="true" />
-          {STEPS.map(([t, d], n) => (
-            <li key={t} className={n < on ? 'is-on' : ''}>
-              <span className="process__num">0{n + 1}</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
-        <ScrollHint p={p} label={tx('Role para ver as etapas', 'Scroll to see the steps')} />
       </div>
     </section>
   );
