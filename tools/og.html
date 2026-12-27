@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<!-- Molde da imagem de prévia do link (public/og.png). Gere de novo com: node tools/build_og.mjs -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #f2f0ff;
+    background: radial-gradient(circle at 62% 38%, #2b2f5c 0%, #0b1026 46%) #0b1026;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 80px;
+  }
+  .logo { font-size: 20px; font-weight: 500; color: #c9c6e4; margin: 0 0 18px; }
+  h1 { margin: 0; font-size: 92px; line-height: 0.95; font-weight: 700; letter-spacing: -0.03em; }
+  h1 span { display: block; color: #b9a7ff; }
+  .role { margin: 34px 0 0; font-size: 27px; font-weight: 600; }
+  .role i { font-style: normal; color: #b9a7ff; padding: 0 6px; }
+  .sub { margin: 22px 0 0; font-size: 19px; color: #c9c6e4; }
+  .photo { width: 330px; height: 412px; border-radius: 22px; overflow: hidden; border: 1px solid #3a3f7a; flex: none; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="logo">isabelly.</p>
+    <h1>Isabelly<span>Swiecik</span></h1>
+    <p class="role">Front-end <i>·</i> UX/UI <i>·</i> Estudos</p>
+    <p class="sub">Estudos e projetos pessoais · São Paulo</p>
+  </div>
+  <div class="photo"><img src="../public/isabelly.jpg" alt="" /></div>
+</body>
+</html>
